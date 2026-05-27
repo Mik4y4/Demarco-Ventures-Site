@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedulite, Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f9fb;
+      --light: #f0f2f5;
+      --border: #e2e6ec;
+      --slate: #64748b;
+      --slate-light: #94a3b8;
+      --ink: #0f172a;
+      --ink-mid: #334155;
+      --navy: #0d7a6e;
+      --navy-deep: #0a5e54;
+      --green: #0d7a6e;
+      --green-light: #e6f4f2;
+      --green-mid: #4db8ad;
+      --blue-accent: #3b82f6;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--ink); }
+    .nav-back::before { content: '←'; letter-spacing: 0; }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+    .nav-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      gap: 5rem;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+
+    .hero-title span { color: var(--navy); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--navy-deep); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+    .btn-secondary::after { content: '→'; letter-spacing: 0; }
+
+    /* SMS MOCKUP */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .sms-phone {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12), 0 0 0 1px var(--border);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .sms-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .sms-header p {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .sms-header span {
+      font-size: 0.75rem;
+      color: var(--slate-light);
+      font-weight: 300;
+    }
+
+    .sms-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .sms-bubble {
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 85%;
+    }
+
+    .sms-bubble.incoming {
+      background: var(--light);
+      color: var(--ink-mid);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .sms-bubble.outgoing {
+      background: var(--navy);
+      color: var(--white);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .sms-bubble.alert {
+      background: var(--green-light);
+      color: var(--green);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      font-weight: 400;
+    }
+
+    .sms-time {
+      font-size: 0.65rem;
+      color: var(--slate-light);
+      text-align: center;
+      margin: 0.3rem 0;
+    }
+
+    .sms-sender {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+
+    /* STAT BAR */
+    .stat-bar {
+      background: var(--navy);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background-color: var(--navy);
+    }
+
+    .stat-item {
+      background: var(--navy);
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-num span { color: var(--green-mid); }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ORIGIN */
+    #origin {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .origin-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .origin-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      margin-bottom: 1.3rem;
+      text-align: justify;
+    }
+    .origin-body p:last-child { margin-bottom: 0; }
+
+    .origin-pull {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      border-left: 3px solid var(--green);
+      padding-left: 1.5rem;
+      line-height: 1.3;
+    }
+
+    /* HOW IT WORKS */
+    #how {
+      padding: 8rem 3rem;
+      background: var(--off-white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .how-header h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .how-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.85;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .how-step {
+      background: var(--off-white);
+      padding: 2.5rem 2rem;
+    }
+
+    .how-step-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+    }
+
+    .how-step h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+
+    .how-step p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.75;
+    }
+
+    /* FOR WHO */
+    #forwho {
+      padding: 8rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #forwho h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 4rem;
+      color: var(--ink);
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .who-card {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      transition: box-shadow 0.3s;
+    }
+    .who-card:hover { box-shadow: 0 8px 32px rgba(15,23,42,0.08); }
+
+    .who-icon { display: none; }
+
+    .who-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+
+    .who-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--slate);
+      line-height: 1.75;
+    }
+
+    /* CTA */
+    #cta {
+      padding: 8rem 3rem;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    #cta .section-label { color: var(--green-mid); margin-bottom: 1.5rem; }
+
+    #cta h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+    }
+
+    #cta h2 span { color: var(--green-mid); }
+
+    #cta p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 3rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      display: inline-block;
+      background: var(--white);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-light:hover { background: var(--green-light); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    .btn-ghost::after { content: '→'; letter-spacing: 0; }
+
+    /* FOOTER */
+    footer {
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+    }
+
+    .footer-right {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--slate);
+    }
+
+    .footer-right a {
+      color: var(--ink-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+
+    .mobile-menu-links {
+      list-style: none;
+      text-align: center;
+      width: 100%;
+      padding: 0 2rem;
+    }
+    .mobile-menu-links li {
+      border-bottom: 1px solid rgba(15,23,42,0.08);
+    }
+    .mobile-menu-links li:first-child {
+      border-top: 1px solid rgba(15,23,42,0.08);
+    }
+    .mobile-menu-links > li > a,
+    .mobile-menu-links > li > button {
+      display: block;
+      width: 100%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.2rem 0;
+      text-align: center;
+      transition: color 0.2s;
+    }
+    .mobile-submenu {
+      display: none;
+      flex-direction: column;
+      padding-bottom: 1rem;
+    }
+    .mobile-submenu.open { display: flex; }
+    .mobile-submenu a {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color 0.2s;
+    }
+    .mobile-submenu a:hover { color: #ffffff; }
+    .mobile-menu-cta {
+      margin-top: 2.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--green);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .mobile-menu-cta:hover { background: #0a5e54; }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 7.5rem 1.5rem 3rem; gap: 2rem; min-height: auto; }
+      .stat-bar { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; }
+      #origin { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      #how { padding: 5rem 1.5rem; }
+      .how-header { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .how-steps { grid-template-columns: 1fr; }
+      #forwho { padding: 5rem 1.5rem; }
+      .who-grid { grid-template-columns: 1fr; }
+      #cta { padding: 5rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">DV.</a>
+  <a href="schedulite.html" class="nav-logo">Schedulite</a>
+  <span class="nav-badge">Live</span>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="index.html#about" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<div class="hero-left">
+    <span class="hero-tag">Real-Time Patient Communication</span>
+    <h1 class="hero-title">Schedules change.<br><span>Your patients should know.</span></h1>
+    <p class="hero-sub">
+      Punctuality is a lost art. As someone who genuinely values it, I wanted to at least bring some transparency to the problem. I feel valued when my time is treated that way too. I'd rather not sit in a waiting room for an hour wondering what's happening, and now, with Schedulite, I don't have to.
+    </p>
+    <div class="hero-actions">
+      <a href="https://schedulite.io" target="_blank" class="btn-primary">Visit schedulite.io</a>
+      <a href="#origin" class="btn-secondary">The origin story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="sms-phone">
+      <div class="sms-header">
+        <p>Schedulite</p>
+        <span>Real-time patient updates</span>
+      </div>
+      <div class="sms-messages">
+        <p class="sms-time">Today · 2:10 PM</p>
+        <p class="sms-sender">Schedulite</p>
+        <div class="sms-bubble incoming">Hi Sarah, reminder: your 2:30 PM with Dr. Patel is on track. See you soon!</div>
+        <p class="sms-time">2:24 PM</p>
+        <div class="sms-bubble incoming">Heads up: Dr. Patel is running 20 min behind. Based on your location, plan to leave at 2:45. Reply 1 to wait, 2 to reschedule.</div>
+        <div class="sms-bubble outgoing">1</div>
+        <p class="sms-time">3:01 PM</p>
+        <div class="sms-bubble alert">You're checked in. 1 patient ahead of you, about 10 min. We'll text when you're next.</div>
+        <div class="sms-bubble incoming">You're next. Please head to the front desk.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar fade-up">
+  <div class="stat-item">
+    <div class="stat-num">50<span>+</span></div>
+    <div class="stat-label">Appointments per month, free</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12</div>
+    <div class="stat-label">EHR integrations</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Apps for patients to download</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5<span>min</span></div>
+    <div class="stat-label">To get started</div>
+  </div>
+</div>
+
+<!-- ORIGIN -->
+<section id="origin">
+  <div class="fade-up">
+    <span class="section-label">The Origin</span>
+    <h2 class="origin-title">Built in a waiting room.</h2>
+    <div class="origin-pull">
+      Because your time deserves the same respect as theirs.
+    </div>
+  </div>
+  <div class="origin-body fade-up">
+    <p>I can't count how many times I've arrived on time, or early, to a doctor or dentist appointment only to sit waiting for an hour with no explanation. I once nearly walked out on my dentist. I eventually switched.</p>
+    <p>Schedulite integrates with your provider's scheduling software and sends real-time updates directly to patients, factoring in your location and recommending a new arrival time based on how far behind your provider is actually running.</p>
+    <p>No app for the patient to download. No portal to log into. Just a text. Simple, respectful, and long overdue.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-header fade-up">
+    <div>
+      <span class="section-label">How It Works</span>
+      <h2>Three steps. Zero friction.</h2>
+    </div>
+    <p class="how-intro">Schedulite runs quietly in the background, watching your providers' calendars and keeping patients informed in real time. Setup takes five minutes. Patients need nothing.</p>
+  </div>
+  <div class="how-steps fade-up">
+    <div class="how-step">
+      <span class="how-step-num">01</span>
+      <h3>Providers connect their calendars</h3>
+      <p>Each doctor, NP, or therapist syncs their calendar. Google, Outlook, Epic, Athena, Jane App, SimplePractice, Schedulite works with what you already use.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-step-num">02</span>
+      <h3>Schedules shift. Patients get told.</h3>
+      <p>A procedure runs long. An emergency comes in. The moment timing changes, every affected patient gets a text, before they've left home, not after they've been sitting for 40 minutes.</p>
+    </div>
+    <div class="how-step">
+      <span class="how-step-num">03</span>
+      <h3>Nobody wastes time.</h3>
+      <p>The patient driving an hour knows to leave later. The one 10 minutes away can wait. The doctor knows their patients aren't angry. Everyone wins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section id="forwho">
+  <span class="section-label">Built For</span>
+  <h2>Everyone in the room.</h2>
+  <div class="who-grid fade-up">
+    <div class="who-card">
+      
+      <h3>For patients</h3>
+      <p>Travel-aware SMS updates. Reply to wait, reschedule, or cancel by text. No app. No portal. Just a message that respects your time.</p>
+    </div>
+    <div class="who-card">
+      
+      <h3>For front desk staff</h3>
+      <p>The moment a provider's schedule shifts, every affected patient is texted automatically. Pick a template, enter the delay, Schedulite handles the rest.</p>
+    </div>
+    <div class="who-card">
+      
+      <h3>For practice owners</h3>
+      <p>One view across all providers and calendars. HIPAA-compliant. Full audit log. And if you make someone wait too long, Schedulite can send them a gift card automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <span class="section-label">Get Started</span>
+  <h2>Free to start.<br><span>Takes five minutes.</span></h2>
+  <p>No credit card. No sales call. No onboarding meeting. Just sign up and connect your calendar.</p>
+  <div class="cta-actions">
+    <a href="https://schedulite.io/register" target="_blank" class="btn-light">Start for Free</a>
+    <a href="https://schedulite.io" target="_blank" class="btn-ghost">Learn more at schedulite.io</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Schedulite, A Demarco Ventures Concept</div>
+  <div class="footer-right">
+    <a href="index.html">Back to DV</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var burger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+  function toggleMobileSubmenu(id) {
+    const sub = document.getElementById(id);
+    sub.classList.toggle('open');
+  }
+
+</script>
+
+</body>
+</html>

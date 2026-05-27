@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demarco Ventures</title>
+  <style>
+    @font-face {
+      font-family: 'Metropolis';
+      src: url('Metropolis-Black.otf') format('opentype');
+      font-weight: 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      src: url('Metropolis-Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      src: url('Metropolis-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Metropolis';
+      src: url('Metropolis-Light.otf') format('opentype');
+      font-weight: 300;
+      font-style: normal;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0f0e;
+      --ink-mid: #4a4845;
+      --ink-light: #9a9690;
+      --paper: #f7f5f2;
+      --paper-dark: #eeebe6;
+      --accent: #ffffff;
+      --accent-deep: #e8e0d5;
+      --white: #fdfcfb;
+      --border: #e2ddd8;
+      --hero-bg: #0d0b0a;
+      --hero-cream: #e8e0d5;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13, 11, 10, 0.95);
+      border-color: rgba(255,255,255,0.06);
+    }
+    nav.light {
+      background: rgba(247, 245, 242, 0.95);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--hero-cream);
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+    nav.light .nav-logo { color: var(--ink); }
+    .nav-logo span { color: var(--accent); }
+    nav.light .nav-logo span { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-item > a, .nav-item > button {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232, 224, 213, 0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    nav.light .nav-item > a,
+    nav.light .nav-item > button { color: var(--ink-mid); }
+    .nav-item > a:hover,
+    .nav-item > button:hover { color: var(--hero-cream); }
+    nav.light .nav-item > a:hover,
+    nav.light .nav-item > button:hover { color: var(--ink); }
+
+    .nav-item > button::after { content: none; }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 1.2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 11, 10, 0.98);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      min-width: 200px;
+      padding: 0.5rem 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-8px);
+      transition: opacity 0.2s, transform 0.2s;
+      border-radius: 4px;
+    }
+    nav.light .dropdown {
+      background: rgba(247,245,242,0.98);
+      border-color: var(--border);
+    }
+
+    .nav-item.open .dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      padding: 0.7rem 1.5rem;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    nav.light .dropdown a { color: var(--ink-mid); }
+    .dropdown a:hover {
+      color: var(--hero-cream);
+      background: rgba(255,255,255,0.04);
+    }
+    nav.light .dropdown a:hover {
+      color: var(--ink);
+      background: rgba(0,0,0,0.04);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin: 0.3rem 0;
+    }
+    nav.light .dropdown-divider { background: var(--border); }
+
+    .desktop-only { display: block; }
+    @media (max-width: 900px) { .desktop-only { display: none !important; } }
+
+    .nav-cta {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hero-cream);
+      background: transparent;
+      border: 1px solid rgba(232,224,213,0.35);
+      padding: 0.65rem 1.5rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    nav.light .desktop-only { display: block; }
+    @media (max-width: 900px) { .desktop-only { display: none !important; } }
+
+    .nav-cta {
+      color: var(--white);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .nav-cta:hover { border-color: var(--hero-cream); background: rgba(232,224,213,0.1); }
+    nav.light .nav-cta:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+
+    /* HERO — DARK */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6rem 3rem 6rem;
+      background: var(--hero-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-rule { display: none; }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.25s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--hero-cream);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+    .hero-title .title-main {
+      display: block;
+      font-size: clamp(5rem, 11vw, 12rem);
+      font-weight: 800;
+    }
+    .hero-title .title-sub {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 4.5rem);
+      font-weight: 200;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(232, 224, 213, 0.5);
+      max-width: 340px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-deep); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232,224,213,0.55);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(232,224,213,0.2);
+      padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--hero-cream); border-color: rgba(232,224,213,0.5); }
+    .btn-secondary::after { content: '→'; letter-spacing: 0; }
+
+    /* MARQUEE */
+    .marquee-strip {
+      background: var(--accent);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-text {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      padding-right: 4rem;
+    }
+
+    .marquee-dot {
+      color: rgba(255,255,255,0.4);
+      margin-right: 4rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTION SHARED */
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #about .section-label {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .about-content h2 {
+      font-family: var(--font-body);
+      font-weight: 100;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 2.2rem;
+      color: var(--ink);
+    }
+
+    .about-content p {
+      color: var(--ink-mid);
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      max-width: 580px;
+      text-align: justify;
+    }
+    .about-content p:last-child { margin-bottom: 0; }
+
+    .about-pull {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: var(--accent-deep);
+      padding-left: 0;
+      margin: 2.5rem 0;
+      max-width: 500px;
+    }
+
+    /* EDITORIAL STATEMENT */
+    .editorial-statement {
+      padding: 7rem 3rem;
+      background: var(--hero-bg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .editorial-statement::before { display: none; }
+    .editorial-statement::after { display: none; }
+
+    .editorial-statement h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--hero-cream);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .editorial-statement h2 em {
+      font-style: italic;
+      color: var(--hero-cream);
+    }
+
+    /* SERVICES */
+    #services {
+      padding: 8rem 3rem;
+      background: var(--ink);
+      border-bottom: 1px solid #1e1c1a;
+    }
+
+    #services .section-label { color: var(--accent); margin-bottom: 1.2rem; }
+
+    #services h2 {
+      font-family: var(--font-body);
+      font-weight: 100;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 4rem;
+      max-width: 500px;
+      line-height: 1.2;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .service-card {
+      background: var(--ink);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: #191714; }
+
+    .service-num { display: none; }
+
+    .service-card h3 {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.8;
+    }
+
+    /* PORTFOLIO */
+    #portfolio {
+      padding: 8rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .portfolio-header h2 {
+      font-family: var(--font-body);
+      font-weight: 100;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .portfolio-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      max-width: 520px;
+      text-align: justify;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .project:last-child { border-bottom: 1px solid var(--border); }
+
+    .project-status {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-tagline {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--ink-light);
+      margin-bottom: 2rem;
+    }
+
+    .project-role {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      background: var(--paper-dark);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .project-link:hover { color: var(--ink); border-color: var(--ink); }
+    .project-link::after { content: '→'; letter-spacing: 0; }
+
+    .project-body { padding-top: 0.5rem; }
+
+    .project-body p {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      margin-bottom: 1.1rem;
+      text-align: justify;
+    }
+    .project-body p:last-child { margin-bottom: 0; }
+
+    /* PROCESS */
+    #process {
+      padding: 8rem 3rem;
+      background: var(--paper-dark);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #process .section-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    #process h2 {
+      font-family: var(--font-body);
+      font-weight: 100;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    #process .section-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.9;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .step {
+      background: var(--paper-dark);
+      padding: 2.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .step-num { display: none; }
+
+    .step h4 {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+
+    .step p {
+      font-size: 0.87rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.75;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+      background: var(--paper);
+    }
+
+    .contact-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.5vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-left p {
+      color: var(--ink-mid);
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+      max-width: 380px;
+    }
+
+    .contact-detail {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-mid);
+      margin-bottom: 0.6rem;
+    }
+    .contact-detail a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .contact-detail a:hover { border-color: var(--ink); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .form-group label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--paper-dark);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .submit-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s;
+      align-self: flex-start;
+    }
+    .submit-btn:hover { background: var(--accent-deep); }
+
+    #form-msg {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink-mid);
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--ink-light);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--hero-cream);
+      transition: all 0.3s ease;
+    }
+
+    nav.light .hamburger span { background: var(--ink); }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* MOBILE MENU OVERLAY */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--hero-bg);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      text-align: center;
+      width: 100%;
+      padding: 0 2rem;
+    }
+
+    .mobile-menu-links li {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .mobile-menu-links li:first-child {
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .mobile-menu-links > li > a,
+    .mobile-menu-links > li > button {
+      display: block;
+      width: 100%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      letter-spacing: -0.02em;
+      color: var(--hero-cream);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.2rem 0;
+      text-align: center;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu-links > li > a:hover,
+    .mobile-menu-links > li > button:hover {
+      color: var(--accent);
+    }
+
+    .mobile-submenu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: 1rem;
+    }
+
+    .mobile-submenu.open {
+      display: flex;
+    }
+
+    .mobile-submenu a {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232,224,213,0.45);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color 0.2s;
+    }
+
+    .mobile-submenu a:hover { color: var(--hero-cream); }
+
+    .mobile-menu-cta {
+      margin-top: 2.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hero-bg);
+      background: var(--hero-cream);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .mobile-menu-cta:hover { background: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav.light .nav-logo span { color: var(--ink) !important; }
+      #hero { padding: 5rem 1.5rem 2.5rem; min-height: auto; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 2rem; }
+      .editorial-statement { padding: 5rem 1.5rem; }
+      #about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2rem; }
+      #about .section-label { position: static; }
+      #services { padding: 5rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      #portfolio { padding: 5rem 1.5rem; }
+      .portfolio-header { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .project { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+      #process { padding: 5rem 1.5rem; }
+      #process .section-header { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .step { grid-template-columns: 1fr; gap: 0.5rem; padding: 2rem 1.5rem; }
+      #contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { background: #0d0b0a !important; }
+      .footer-desktop { display: none !important; }
+      .footer-copyright-desktop { display: none !important; }
+      .footer-mobile { display: block !important; }
+      footer > div:first-child { flex-direction: column !important; padding: 2.5rem 1.5rem 1.5rem !important; gap: 1.5rem !important; }
+      .footer-brand-name { font-size: 0.9rem !important; margin-bottom: 0 !important; }
+      .footer-brand-name::after { content: ""; }
+      .footer-brand-name { font-size: 0 !important; }
+      .footer-brand-name::before { content: "DV."; font-size: 0.9rem; font-family: var(--font-display); font-weight: 900; color: #ffffff; letter-spacing: 0.05em; }
+      .footer-brand-tag { display: none !important; }
+      footer > div:first-child > div:last-child { display: flex !important; flex-direction: row !important; gap: 0 !important; justify-content: space-between !important; }
+      footer > div:first-child > div:last-child > div { min-width: unset !important; flex: 1 !important; padding-right: 0.5rem !important; }
+      footer > div:first-child > div:last-child a { font-size: 0.72rem !important; line-height: 1.2 !important; margin-bottom: 0.3rem !important; display: block !important; }
+      footer > div:first-child > div:last-child span { font-size: 0.58rem !important; margin-bottom: 0.5rem !important; display: block !important; }
+      footer > div:first-child > div:last-child > div { gap: 0.3rem !important; }
+      .footer-copyright { padding: 1rem 1.5rem !important; justify-content: center !important; text-align: center !important; width: 100% !important; box-sizing: border-box !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">DV<span>.</span></a>
+  <ul class="nav-links">
+    <li class="nav-item" id="nav-about">
+      <button onclick="toggleDropdown('nav-about')">About</button>
+      <div class="dropdown">
+        <a href="who-we-are.html">Who We Are</a>
+        <div class="dropdown-divider"></div>
+        <a href="#contact">Blog <span style="opacity:0.35;font-size:0.6rem">(Coming Soon)</span></a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-services">
+      <button onclick="toggleDropdown('nav-services')">Services</button>
+      <div class="dropdown">
+        <a href="product-development.html">Product Development</a>
+        <a href="creative-consulting.html">Creative Consulting</a>
+        <a href="strategic-advising.html">Strategic Advising</a>
+        <a href="web-design.html">Web Design</a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-portfolio">
+      <button onclick="toggleDropdown('nav-portfolio')">Portfolio</button>
+      <div class="dropdown">
+        <a href="openchair.html">OpenChair</a>
+        <a href="schedulite.html">Schedulite</a>
+        <a href="concierge.html">Concierge</a>
+        <a href="villa.html">Concierge for Villas</a>
+        <a href="pets.html">For the Love of Pets</a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-process">
+      <button onclick="toggleDropdown('nav-process')">Process</button>
+      <div class="dropdown">
+        <a href="#process">How We Work</a>
+        <div class="dropdown-divider"></div>
+        <a href="#contact">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--hero-cream);font-family:var(--font-body);">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="who-we-are.html" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html">OpenChair</a>
+        <a href="schedulite.html">Schedulite</a>
+        <a href="concierge.html">Concierge</a>
+        <a href="villa.html">Concierge for Villas</a>
+        <a href="pets.html">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- HERO — DARK -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-inner">
+    <div class="hero-rule"></div>
+    <p class="hero-eyebrow">Software Development & Consulting</p>
+    <h1 class="hero-title"><span class="title-main">Demarco</span><span class="title-sub">Ventures</span></h1>
+    <div class="hero-bottom">
+      <p class="hero-tagline">Where creation and consulting merge</p>
+      <div class="hero-actions">
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about-section">
+  <p class="section-label">About</p>
+  <div class="about-content fade-up">
+    <h2>A creative venture studio built on lived experience</h2>
+    <p>Demarco Ventures is a creative venture studio specializing in product conceptualization, strategic consulting, and creative direction.</p>
+    <p>We work at the earliest and most exciting stage, where an idea is still just a feeling that something should exist. From there we shape it: defining the problem, building the concept, directing the creative, and collaborating with the right people to bring it to life.</p>
+
+  </div>
+</section>
+
+<!-- EDITORIAL STATEMENT -->
+<div class="editorial-statement fade-up">
+  <h2>We don't just advise.<br><em>We originate.</em></h2>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">Services</p>
+  <h2>What we bring to the table</h2>
+  <div class="services-grid">
+    <a href="product-development.html" class="service-card fade-up" style="text-decoration:none;">
+      <div class="service-num">01</div>
+      <h3>Product Development</h3>
+      <p>From a problem worth solving to a product worth using. We develop concepts from scratch: thesis, scope, strategy, and the right team to build it.</p>
+    </a>
+    <a href="creative-consulting.html" class="service-card fade-up" style="text-decoration:none;">
+      <div class="service-num">02</div>
+      <h3>Creative Consulting</h3>
+      <p>Positioning, copy, and creative direction for products that need a clearer voice. We come in when something good isn't communicating how good it is.</p>
+    </a>
+    <a href="strategic-advising.html" class="service-card fade-up" style="text-decoration:none;">
+      <div class="service-num">03</div>
+      <h3>Strategic Advising</h3>
+      <p>Early-stage thinking, go-to-market clarity, and an honest read on what's working and what isn't. Clear direction, no fluff.</p>
+    </a>
+    <a href="web-design.html" class="service-card fade-up" style="text-decoration:none;">
+      <div class="service-num">04</div>
+      <h3>Web Design</h3>
+      <p>Custom websites built around your brand, not a template. From concept to launch, we design and develop digital experiences that are as considered as the ideas behind them.</p>
+    </a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header fade-up">
+    <div>
+      <p class="section-label">Portfolio</p>
+      <h2>Ventures that started with a problem</h2>
+    </div>
+    <p class="portfolio-intro">Every project here began the same way: noticing something that should work better, and refusing to accept that it couldn't. These are the ideas that became real.</p>
+  </div>
+
+  <div class="project fade-up">
+    <div class="project-meta">
+      <p class="project-status">In Development</p>
+      <h3 class="project-name">OpenChair</h3>
+      <p class="project-tagline">Last-minute beauty bookings, made effortless.</p>
+      <span class="project-role">Founder / Product</span>
+      <br><br>
+      <a href="#contact" class="project-link">Inquire about OpenChair</a>
+    </div>
+    <div class="project-body">
+      <p>Some of us love getting our nails done but don't have the luxury of a defined schedule. And when that window of free time appears, the last thing it should cost you is twenty minutes flipping between Maps, Instagram, and Google, only to call the salon and find out they're fully booked anyway.</p>
+      <p>OpenChair puts it all in one place. Open the app, use your location, select your service, and see every salon near you with a real, bookable opening in the next 48 hours. No calls. No tab-switching. No wasted time.</p>
+      <p>Launching in Los Angeles and Vancouver.</p>
+    </div>
+  </div>
+
+  <div class="project fade-up">
+    <div class="project-meta">
+      <p class="project-status">Live</p>
+      <h3 class="project-name">Schedulite</h3>
+      <p class="project-tagline">Your patients always know where they stand.</p>
+      <span class="project-role">Concept Originator</span>
+      <br><br>
+      <a href="https://schedulite.io" target="_blank" class="project-link">Visit schedulite.io</a>
+    </div>
+    <div class="project-body">
+      <p>I can't count how many times I've arrived on time, or early, to a doctor or dentist appointment only to sit waiting for an hour with no explanation. I once nearly walked out on my dentist. I eventually switched.</p>
+      <p>Schedulite integrates with your provider's scheduling software and sends real-time updates directly to patients, factoring in your location and recommending a new arrival time based on how far behind your provider is actually running. Because your time deserves the same respect as theirs.</p>
+    </div>
+  </div>
+
+  <div class="project fade-up">
+    <div class="project-meta">
+      <p class="project-status">Live</p>
+      <h3 class="project-name">Concierge</h3>
+      <p class="project-tagline">Every building deserves a concierge.</p>
+      <span class="project-role">Copy & Creative Consulting</span>
+      <br><br>
+      <a href="https://yourconcierge.io" target="_blank" class="project-link">Visit yourconcierge.io</a>
+    </div>
+    <div class="project-body">
+      <p>Living in an amenity-rich, luxury-positioned building should come with technology that matches. Not software that feels like it was built in 2009 and never updated.</p>
+      <p>Concierge is what building management software should have always been: robust, intuitive, and beautiful. Built for property managers who want to run things like a five-star hotel, and for residents who simply want a better way to connect with their building and their neighbours. No clunky portals. No frustration. Just a home that works.</p>
+    </div>
+  </div>
+
+  <div class="project fade-up">
+    <div class="project-meta">
+      <p class="project-status">Coming Soon</p>
+      <h3 class="project-name">Concierge for Villas</h3>
+      <p class="project-tagline">Every villa deserves a concierge.</p>
+      <span class="project-role">Concept and Product Development</span>
+      <br><br>
+      <a href="villa.html" class="project-link">View project</a>
+    </div>
+    <div class="project-body">
+      <p>What if every villa stay felt like checking into a five-star hotel? Concierge for Villas is an AI-powered concierge platform built specifically for villa owners and their guests. Owners set up a custom AI concierge trained on their property, their curated local partners, and their preferences. Guests arrive, scan a QR code, and are instantly connected to a personal concierge ready to handle anything from restaurant reservations to pool heating.</p>
+      <p>No app download. No technical setup. Live in days. And when guests book through curated partners, every referral earns the owner a commission. New revenue from stays they were already hosting.</p>
+    </div>
+  </div>
+
+  <div class="project fade-up">
+    <div class="project-meta">
+      <p class="project-status">Coming Soon</p>
+      <h3 class="project-name">For the Love of Pets</h3>
+      <p class="project-tagline">Food recommendations rooted in your pet's personality.</p>
+      <span class="project-role">Concept & Product Development</span>
+      <br><br>
+      <a href="pets.html" class="project-link">View project</a>
+    </div>
+    <div class="project-body">
+      <p>Three vet visits. Every test came back clear. But something was still wrong with Gatito, my Ragdoll cat. The answer came not from conventional medicine but from Traditional Chinese Medicine, which identifies five elemental types in animals, each with distinct health tendencies and nutritional needs.</p>
+      <p>For the Love of Pets is a holistic pet food recommendation app built on that framework. You answer a short quiz about your pet's personality and any health signs you have noticed. The app identifies their dominant element and recommends the protein that best supports them, it then points you directly to Chewy or Petvalu to shop, or if you prefer a local option it can do that too. Because every pet deserves answers your vet may not be able to provide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Process</p>
+      <h2>How we work</h2>
+    </div>
+    <p class="section-intro">Every engagement is collaborative by design. We move quickly but thoughtfully, and we keep you close at every stage.</p>
+  </div>
+  <div class="steps fade-up">
+    <div class="step">
+      <h4>Discovery</h4>
+      <p>We start by listening. Understanding the problem, the user, and what success actually looks like before anything else.</p>
+    </div>
+    <div class="step">
+      <h4>Conceptualize</h4>
+      <p>Clear scope, honest timelines, and a creative direction that aligns with where you want to go.</p>
+    </div>
+    <div class="step">
+      <h4>Build & Refine</h4>
+      <p>Collaborative development with regular touchpoints. You see progress early and have a voice throughout.</p>
+    </div>
+    <div class="step">
+      <h4>Launch & Grow</h4>
+      <p>We don't disappear at launch. Ongoing support, creative direction, and strategic thinking as you scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left fade-up">
+    <p class="section-label">Contact</p>
+    <h2>Let's build something together.</h2>
+    <p>Have an idea worth building, a product that needs a voice, or just want to think something through. Let's talk.</p>
+    <p class="contact-detail">Email: <a href="mailto:hello@demarcoventures.com">hello@demarcoventures.com</a></p>
+    <p class="contact-detail">Based in: Los Angeles & British Columbia</p>
+  </div>
+  <form class="contact-form fade-up" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="59741e88-4360-4a89-b2ec-ebae9dc8adcc" />
+    <input type="hidden" name="subject" value="New enquiry from Demarco Ventures" />
+    <input type="hidden" name="redirect" value="https://demarcoventures.com/thank-you.html" />
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" name="first_name" placeholder="Jane" required />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" name="last_name" placeholder="Smith" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="jane@company.com" required />
+    </div>
+    <div class="form-group">
+      <label>I am interested in</label>
+      <select name="service">
+        <option value="">Select a service</option>
+        <option>Product Development</option>
+        <option>Creative Consulting</option>
+        <option>Strategic Advising</option>
+        <option>Web Design</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell us about your project</label>
+      <textarea name="message" placeholder="Share as much or as little as you like. We will take it from there."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Send Message</button>
+    <p id="form-msg" style="display:none;">Your message has been sent. We will be in touch shortly.</p>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0d0b0a;display:flex;flex-direction:column;">
+
+  <!-- DESKTOP FOOTER -->
+  <div class="footer-desktop" style="padding:5rem 3rem 3rem;display:flex;flex-direction:row;gap:5rem;">
+    <div style="min-width:200px;">
+      <div style="font-family:var(--font-display);font-weight:900;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;color:#ffffff;margin-bottom:0.8rem;">Demarco Ventures</div>
+      <p style="font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.4);line-height:1.6;">Where creation and consulting merge.</p>
+    </div>
+    <div style="display:flex;flex-direction:row;gap:4rem;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:160px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Services</span>
+        <a href="product-development.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Product Development</a>
+        <a href="creative-consulting.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Creative Consulting</a>
+        <a href="strategic-advising.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Strategic Advising</a>
+        <a href="web-design.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Web Design</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:160px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Portfolio</span>
+        <a href="openchair.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">OpenChair</a>
+        <a href="schedulite.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Schedulite</a>
+        <a href="concierge.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Concierge</a>
+        <a href="villa.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Concierge for Villas</a>
+        <a href="pets.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">For the Love of Pets</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:140px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Company</span>
+        <a href="who-we-are.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Who We Are</a>
+        <a href="#process" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">How We Work</a>
+        <a href="#contact" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE FOOTER -->
+  <div class="footer-mobile" style="display:none;padding:2.5rem 1.5rem 1.5rem;">
+    <div style="font-family:var(--font-display);font-weight:900;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;color:#ffffff;margin-bottom:1.5rem;">DV.</div>
+    <div style="display:flex;flex-direction:row;justify-content:space-between;gap:0.5rem;margin-bottom:2rem;">
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Services</span>
+        <a href="product-development.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Product Development</a>
+        <a href="creative-consulting.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Creative Consulting</a>
+        <a href="strategic-advising.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Strategic Advising</a>
+        <a href="web-design.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Web Design</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Portfolio</span>
+        <a href="openchair.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">OpenChair</a>
+        <a href="schedulite.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Schedulite</a>
+        <a href="concierge.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Concierge</a>
+        <a href="villa.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Concierge for Villas</a>
+        <a href="pets.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">For the Love of Pets</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Company</span>
+        <a href="who-we-are.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Who We Are</a>
+        <a href="#process" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">How We Work</a>
+        <a href="#contact" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Get in Touch</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem;text-align:center;">
+      <span style="font-size:0.65rem;font-weight:300;letter-spacing:0.08em;color:rgba(255,255,255,0.25);">2026 Demarco Ventures LLC · All rights reserved</span>
+    </div>
+  </div>
+
+  <!-- DESKTOP COPYRIGHT -->
+  <div class="footer-copyright-desktop" style="padding:1.5rem 0;width:100%;text-align:center;border-top:1px solid rgba(255,255,255,0.06);">
+    <span style="font-size:0.68rem;font-weight:300;letter-spacing:0.08em;color:rgba(255,255,255,0.25);">2026 Demarco Ventures LLC · All rights reserved</span>
+  </div>
+
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const hero = document.getElementById('hero');
+
+  window.addEventListener('scroll', () => {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    if (heroBottom <= 80) {
+      navbar.classList.remove('scrolled');
+      navbar.classList.add('light');
+    } else {
+      navbar.classList.add('scrolled');
+      navbar.classList.remove('light');
+    }
+  });
+
+  function toggleDropdown(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-item')) {
+      document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function toggleMobileSubmenu(id) {
+    const sub = document.getElementById(id);
+    sub.classList.toggle('open');
+  }
+
+  // Web3Forms handles submission natively via action attribute
+  // Show success message after submission
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('success')) {
+    document.getElementById('form-msg').style.display = 'block';
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    e.target.querySelector('.submit-btn').textContent = 'Sent ✓';
+    e.target.querySelector('.submit-btn').style.background = 'var(--accent-deep)';
+  }
+</script>
+
+</body>
+</html>

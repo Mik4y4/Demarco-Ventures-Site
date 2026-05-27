@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For the Love of Pets — Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff;
+      --off-white: #fafaf8;
+      --light: #f2f2ee;
+      --border: #e0ddd6;
+      --olive: #6b7a3a;
+      --olive-deep: #4f5c28;
+      --olive-pale: #eef1e4;
+      --olive-light: #b8c48a;
+      --ink: #1e2010;
+      --ink-mid: #4a4e38;
+      --ink-light: #8a8e72;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--ink); font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(255,255,255,0.96); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-back { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .nav-back::before { content: ''; }
+    .nav-back:hover { color: var(--ink); }
+    .nav-logo { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--olive-deep); text-decoration: none; text-align: center; line-height: 1.3; }
+    .nav-badge { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--olive-deep); background: var(--olive-pale); border: 1px solid var(--olive-light); padding: 0.35rem 0.9rem; border-radius: 999px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 200; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+
+    .mobile-submenu { display: none; padding: 0.5rem 0 1rem; }
+    .mobile-submenu.open { display: block; }
+    .mobile-submenu a { display: block; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.08em; color: rgba(232,224,213,0.6); text-decoration: none; padding: 0.4rem 0; text-transform: none; }
+    .mobile-submenu a:hover { color: #e8e0d5; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { position: fixed; inset: 0; background: #0d0b0a; z-index: 150; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu-links { list-style: none; text-align: center; width: 100%; padding: 0 2rem; }
+    .mobile-menu-links li { border: none; }
+    .mobile-menu-links a, .mobile-menu-links button { display: block; width: 100%; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.2rem); color: #e8e0d5; text-decoration: none; padding: 0.8rem 0; transition: color 0.2s; background: none; border: none; cursor: pointer; text-align: center; text-transform: uppercase; letter-spacing: 0.05em; }
+    .mobile-menu-links a:hover, .mobile-menu-links button:hover { color: var(--olive-light); }
+    .mobile-menu-cta { margin-top: 2.5rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); background: var(--olive); padding: 1rem 2.5rem; text-decoration: none; border-radius: 6px; }
+
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 7rem 3rem 4rem; gap: 4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .hero-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive-deep); background: var(--olive-pale); border: 1px solid var(--olive-light); padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.6s 0.1s forwards; }
+    .arc-logo { margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s 0.25s forwards; }
+    .arc-logo svg { width: 100%; max-width: 500px; height: auto; overflow: visible; }
+    .hero-sub { font-size: 1rem; color: var(--ink-mid); line-height: 1.85; max-width: 460px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+
+    .btn-primary { display: inline-block; background: var(--olive); color: var(--white); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 1rem 2rem; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+    .btn-primary:hover { background: var(--olive-deep); transform: translateY(-1px); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+    .btn-secondary::after { content: '→'; letter-spacing: 0; }
+
+    .hero-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.8rem; height: 540px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+    .hero-photo { border-radius: 16px; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-photo:nth-child(1) { grid-row: 1 / 3; border-radius: 20px; }
+    .hero-photo:nth-child(2) { border-radius: 16px 16px 8px 8px; }
+    .hero-photo:nth-child(3) { border-radius: 8px 8px 16px 16px; }
+
+    #origin { padding: 8rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .origin-photo { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(30,32,16,0.1); }
+    .origin-photo img { width: 100%; height: 520px; object-fit: cover; display: block; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--olive); display: block; margin-bottom: 1.2rem; }
+    .origin-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; color: var(--ink); margin-bottom: 1.5rem; }
+
+    .origin-body p, .origin-body-text { font-size: 1rem; color: var(--ink-mid); line-height: 1.9; margin-bottom: 1.2rem; text-align: justify; display: block; width: 100%; }
+    .origin-body p:last-child { margin-bottom: 0; }
+
+    #elements { padding: 8rem 3rem; background: var(--off-white); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .elements-header { text-align: center; margin-bottom: 4rem; }
+    .elements-header h2 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--ink); margin-bottom: 1rem; }
+    .elements-header p { font-size: 1rem; color: var(--ink-mid); max-width: 500px; margin: 0 auto; line-height: 1.8; }
+    .elements-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .element-card { background: var(--white); border-radius: 16px; padding: 2rem 1.5rem; border: 2px solid transparent; transition: border-color 0.3s, transform 0.2s; text-align: center; }
+    .element-card:hover { transform: translateY(-4px); }
+    .element-name { font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .element-protein { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--light); padding: 0.25rem 0.6rem; border-radius: 999px; display: inline-block; margin-bottom: 0.8rem; }
+    .element-traits { font-size: 0.82rem; color: var(--ink-mid); line-height: 1.7; }
+    .element-card.fire { border-color: #c45e3e; } .element-card.fire .element-name { color: #c45e3e; } .element-card.fire .element-protein { color: #c45e3e; }
+    .element-card.wood { border-color: var(--olive); } .element-card.wood .element-name { color: var(--olive-deep); } .element-card.wood .element-protein { color: var(--olive-deep); }
+    .element-card.earth { border-color: #c4963c; } .element-card.earth .element-name { color: #c4963c; } .element-card.earth .element-protein { color: #c4963c; }
+    .element-card.water { border-color: #4a7fa5; } .element-card.water .element-name { color: #4a7fa5; } .element-card.water .element-protein { color: #4a7fa5; }
+    .element-card.metal { border-color: #8a8a9a; } .element-card.metal .element-name { color: #8a8a9a; } .element-card.metal .element-protein { color: #8a8a9a; }
+
+    #quiz-section { padding: 8rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .quiz-header { text-align: center; margin-bottom: 4rem; }
+    .quiz-header h2 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--ink); margin-bottom: 1rem; }
+    .quiz-header p { font-size: 1rem; color: var(--ink-mid); max-width: 480px; margin: 0 auto; line-height: 1.8; }
+    .quiz-container { max-width: 680px; margin: 0 auto; background: var(--off-white); border-radius: 24px; padding: 3rem; border: 1px solid var(--border); }
+    .quiz-progress { margin-bottom: 2.5rem; }
+    .progress-labels { display: flex; justify-content: space-between; margin-bottom: 0.6rem; }
+    .progress-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+    .progress-label.active { color: var(--olive-deep); font-weight: 600; }
+    .progress-bar { height: 3px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--olive); border-radius: 999px; transition: width 0.4s ease; width: 0%; }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+    .step-header { margin-bottom: 2rem; }
+    .step-badge { display: inline-block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
+    .step-badge.fire { background: #fdf0ed; color: #c45e3e; }
+    .step-badge.wood { background: var(--olive-pale); color: var(--olive-deep); }
+    .step-badge.earth { background: #fdf5e6; color: #c4963c; }
+    .step-badge.water { background: #e8f2f8; color: #4a7fa5; }
+    .step-badge.metal { background: #f2f2f5; color: #8a8a9a; }
+    .step-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; color: var(--ink); margin-bottom: 0.3rem; }
+    .step-subtitle { font-size: 0.88rem; color: var(--ink-light); }
+    .traits-section { margin-bottom: 1.5rem; }
+    .traits-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.7rem; display: block; }
+    .traits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .trait-checkbox { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; background: var(--white); border-radius: 8px; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s; user-select: none; }
+    .trait-checkbox:hover { border-color: var(--olive-light); }
+    .trait-checkbox.checked { background: var(--olive-pale); border-color: var(--olive-light); }
+    .trait-box { width: 16px; height: 16px; border: 1.5px solid var(--border); border-radius: 4px; flex-shrink: 0; background: var(--white); display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+    .trait-checkbox.checked .trait-box { background: var(--olive); border-color: var(--olive); }
+    .checkmark { display: none; width: 9px; height: 5px; border-left: 2px solid white; border-bottom: 2px solid white; transform: rotate(-45deg) translateY(-1px); }
+    .trait-checkbox.checked .checkmark { display: block; }
+    .trait-text { font-size: 0.88rem; color: var(--ink-mid); }
+    .trait-checkbox.checked .trait-text { color: var(--ink); font-weight: 400; }
+    .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .quiz-btn { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 6px; border: none; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; }
+    .quiz-btn-back { background: var(--light); color: var(--ink-mid); }
+    .quiz-btn-back:hover { background: var(--border); }
+    .quiz-btn-next { background: var(--olive); color: var(--white); }
+    .quiz-btn-next:hover { background: var(--olive-deep); }
+    .quiz-step-count { font-size: 0.75rem; color: var(--ink-light); }
+    .pet-name-input { width: 100%; background: var(--white); border: 1.5px solid var(--border); color: var(--ink); font-family: var(--font-body); font-size: 1rem; padding: 0.9rem 1.1rem; border-radius: 8px; outline: none; transition: border-color 0.2s; margin-bottom: 1rem; }
+    .pet-name-input:focus { border-color: var(--olive); }
+    .pet-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+    .pet-type-btn { padding: 1.2rem; background: var(--white); border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; transition: all 0.2s; text-align: center; font-family: var(--font-body); }
+    .pet-type-btn:hover { border-color: var(--olive-light); }
+    .pet-type-btn.selected { background: var(--olive-pale); border-color: var(--olive); }
+    .pet-type-label { font-size: 0.88rem; color: var(--ink); display: block; }
+    .quiz-results { display: none; }
+    .quiz-results.active { display: block; }
+    .result-header { text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .result-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.6rem; color: var(--ink); margin-bottom: 0.4rem; }
+    .result-element-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-top: 0.3rem; }
+    .result-description { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.85; margin-bottom: 1.8rem; }
+    .result-food-card { background: var(--white); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+    .result-food-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive); margin-bottom: 0.4rem; display: block; }
+    .result-food-name { font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.4rem; }
+    .result-food-why { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.7; }
+    .result-shop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .shop-btn { display: block; text-align: center; padding: 0.9rem 1rem; border-radius: 8px; font-weight: 500; font-size: 0.82rem; text-decoration: none; transition: all 0.2s; }
+    .shop-btn-chewy { background: #0076ce; color: white; }
+    .shop-btn-chewy:hover { background: #005fa3; }
+    .shop-btn-petvalu { background: #e8234a; color: white; }
+    .shop-btn-petvalu:hover { background: #c01d3e; }
+    .result-restart { width: 100%; background: none; border: 1.5px solid var(--border); color: var(--ink-mid); font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.85rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .result-restart:hover { border-color: var(--ink-mid); color: var(--ink); }
+
+    #how { padding: 8rem 3rem; background: var(--off-white); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .how-prose { max-width: 720px; margin: 0 auto; text-align: center; }
+    .how-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--ink); margin-bottom: 3rem; line-height: 1.1; }
+    .how-text { text-align: left; }
+    .how-text p { font-size: 1.05rem; color: var(--ink-mid); line-height: 1.95; margin-bottom: 1.8rem; }
+    .how-text p:last-child { margin-bottom: 0; }
+
+    #notify { padding: 8rem 3rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    #notify h2 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.2rem, 4vw, 4rem); color: var(--ink); line-height: 1.1; margin-bottom: 1rem; }
+    #notify h2 span { color: var(--olive-deep); }
+    #notify .notify-sub { font-size: 1rem; color: var(--ink-mid); margin-bottom: 2.5rem; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+    .notify-form { display: flex; max-width: 420px; margin: 0 auto 1rem; }
+    .notify-form input { flex: 1; background: var(--off-white); border: 1.5px solid var(--border); border-right: none; color: var(--ink); font-family: var(--font-body); font-size: 0.95rem; padding: 1rem 1.1rem; outline: none; border-radius: 6px 0 0 6px; transition: border-color 0.2s; }
+    .notify-form input:focus { border-color: var(--olive); }
+    .notify-form button { background: var(--olive); color: var(--white); font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1rem 1.5rem; border: none; cursor: pointer; border-radius: 0 6px 6px 0; transition: background 0.2s; white-space: nowrap; }
+    .notify-form button:hover { background: var(--olive-deep); }
+    #notify-msg { font-size: 0.8rem; color: var(--olive-deep); display: none; margin-bottom: 0.5rem; }
+    .notify-note { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--off-white); }
+    .footer-left { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--olive-deep); }
+    .footer-right { font-size: 0.65rem; letter-spacing: 0.12em; color: var(--ink-light); }
+    .footer-right a { color: var(--ink-mid); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    .pets-hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 7rem 3rem 3rem; gap: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+    .pets-mobile-hero { display: none; }
+    .pets-hero-left { display: flex; flex-direction: column; justify-content: center; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+    .pets-arc { width: 100%; max-width: 440px; display: block; margin-bottom: -12px; }
+    .pets-of { font-family: Georgia, serif; font-style: italic; font-size: 2rem; color: #4f5c28; margin: 0 0 2rem; text-align: center; width: 100%; max-width: 440px; }
+    .pets-sub { font-size: 1rem; color: #1e2010; line-height: 1.85; max-width: 420px; margin: 0 0 2rem; }
+    .pets-hero-right { display: flex; align-items: flex-end; justify-content: center; height: 100%; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+    .pets-duo { width: 100%; max-width: 480px; height: auto; display: block; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-badge { display: none; }
+      .hamburger { display: flex; }
+      .pets-hero { display: block !important; padding: 0 !important; margin: 0 !important; min-height: auto; }
+      .pets-hero-left { display: none; }
+      .pets-hero-right { display: none; }
+      .pets-mobile-hero { display: block !important; width: 100% !important; box-sizing: border-box !important; padding: 6.5rem 1.5rem 1.5rem !important; border-bottom: 1px solid var(--border); margin: 0; }
+      #origin { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .origin-photo img { height: 300px; }
+      #elements { padding: 5rem 1.5rem; }
+      .elements-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .element-card.metal { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+      #quiz-section { padding: 5rem 1.5rem; }
+      .quiz-container { padding: 2rem 1.2rem; }
+      .traits-grid { grid-template-columns: 1fr; }
+      .result-shop-btns { grid-template-columns: 1fr; }
+      #how { padding: 5rem 1.5rem; }
+
+      #notify { padding: 5rem 1.5rem; }
+      .notify-form { flex-direction: column; }
+      .notify-form input { border-right: 1.5px solid var(--border); border-bottom: none; border-radius: 6px 6px 0 0; }
+      .notify-form button { border-radius: 0 0 6px 6px; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">← DV.</a>
+  <a href="pets.html" class="nav-logo">For the Love<br>of Pets</a>
+  <span class="nav-badge">Coming Soon</span>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="index.html#about" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<section id="hero" class="pets-hero">
+
+  <!-- DESKTOP: left column -->
+  <div class="pets-hero-left">
+    <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" class="pets-arc">
+      <defs>
+        <path id="arc-main" d="M 30,115 A 280,280 0 0,1 410,115"/>
+      </defs>
+      <text font-family="Georgia, serif" font-weight="700" font-size="52" fill="#000000" letter-spacing="1">
+        <textPath href="#arc-main" startOffset="50%" text-anchor="middle">For the Love</textPath>
+      </text>
+    </svg>
+    <p class="pets-of">of Pets.</p>
+    <p class="pets-sub">Food recommendations rooted in your pet's personality, not just their symptoms. Built on Traditional Chinese Medicine's five element framework, because sometimes the vet does not have all the answers.</p>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <a href="#origin" class="btn-secondary">Meet Gatito</a>
+    </div>
+  </div>
+
+  <!-- DESKTOP: right column -->
+  <div class="pets-hero-right">
+    <img src="pet-duo.png" alt="Dog and cat" class="pets-duo" />
+  </div>
+
+  <!-- MOBILE ONLY: full layout -->
+  <div class="pets-mobile-hero">
+    <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;margin-bottom:-8px;">
+      <defs><path id="arc-mob" d="M 30,115 A 280,280 0 0,1 410,115"/></defs>
+      <text font-family="Georgia, serif" font-weight="700" font-size="52" fill="#000000" letter-spacing="1">
+        <textPath href="#arc-mob" startOffset="50%" text-anchor="middle">For the Love</textPath>
+      </text>
+    </svg>
+    <p style="font-family:Georgia,serif;font-style:italic;font-size:1.5rem;color:#2e3516;text-align:center;margin:0 0 1.5rem;">of Pets.</p>
+    <p class="origin-body-text">Food recommendations rooted in your pet's personality, not just their symptoms. Built on Traditional Chinese Medicine's five element framework, because sometimes the vet does not have all the answers.</p>
+    <div style="display:flex;flex-direction:row;align-items:flex-end;gap:0.8rem;margin-top:1.5rem;width:100%;">
+      <img src="pet-duo.png" alt="Dog and cat" style="width:55%;height:auto;display:block;" />
+      <a href="#origin" class="btn-secondary" style="display:block;padding-bottom:0.5rem;">Meet Gatito</a>
+    </div>
+  </div>
+
+</section>
+
+<section id="origin">
+  <div class="origin-photo fade-up">
+    <img src="gatito-2.jpg" alt="Gatito on the couch" />
+  </div>
+  <div class="fade-up">
+    <span class="section-label">The Story</span>
+    <h2 class="origin-title">Meet Gatito. He started all of this.</h2>
+    <div class="origin-body">
+      <p>My Ragdoll cat Gatito was having serious GI issues. I took him to the vet three times and every test came back negative. They put him on a limited ingredient chicken and rice diet and sent us home.</p>
+      <p>I was not satisfied. I dug deeper and worked through a Traditional Chinese Medicine personality and clinical signs questionnaire designed for pets. Based on his traits, his Earth and Fire tendencies, his food motivation and his GI symptoms, the recommendation was rabbit protein.</p>
+      <p>He now eats rabbit food. His digestion is completely normal. No more soft stool, no more chasing after him to clean his paws. He is happier and healthier, and I never would have found that through conventional medicine alone.</p>
+      <p>For the Love of Pets exists because every pet deserves that kind of care, and every owner deserves a tool to find it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="elements">
+  <div class="elements-header fade-up">
+    <span class="section-label">The Framework</span>
+    <h2>The Five Elements</h2>
+    <p>Traditional Chinese Medicine identifies five elemental types, each with distinct personality traits, health tendencies, and nutritional needs. Your pet is likely a blend of two or three.</p>
+  </div>
+  <div class="elements-grid fade-up">
+    <div class="element-card fire">
+      <div class="element-name">Fire</div>
+      <div class="element-protein">Duck or Fish</div>
+      <div class="element-traits">Lively, communicative, affectionate, loves attention. May experience anxiety or excess heat.</div>
+    </div>
+    <div class="element-card wood">
+      <div class="element-name">Wood</div>
+      <div class="element-protein">Rabbit or Turkey</div>
+      <div class="element-traits">Decisive, confident, athletic, assertive. May experience liver or ligament issues.</div>
+    </div>
+    <div class="element-card earth">
+      <div class="element-name">Earth</div>
+      <div class="element-protein">Rabbit or Venison</div>
+      <div class="element-traits">Laid back, loyal, sociable, food motivated. May experience GI issues or weight tendencies.</div>
+    </div>
+    <div class="element-card water">
+      <div class="element-name">Water</div>
+      <div class="element-protein">Lamb or Chicken</div>
+      <div class="element-traits">Careful, curious, self-contained, meditative. May experience back or urinary issues.</div>
+    </div>
+    <div class="element-card metal">
+      <div class="element-name">Metal</div>
+      <div class="element-protein">Beef or Sardine</div>
+      <div class="element-traits">Disciplined, orderly, good coat. May experience respiratory or skin issues.</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="how">
+  <div class="how-prose fade-up">
+    <span class="section-label">How It Works</span>
+    <h2 class="how-title">Simple. Thoughtful. Personal.</h2>
+    <div class="how-text">
+      <p>Start by telling us about your pet. Their name, their species, a little about who they are. From there, you work through a short quiz covering their personality and any health signs you have noticed. It takes about two minutes.</p>
+      <p>The quiz is built on the five element framework from Traditional Chinese Medicine, the same one used by holistic vets to understand an animal's constitution and vulnerabilities. Each element points to a different protein, and your pet's dominant element tells us which one their body is most likely to thrive on.</p>
+      <p>When you are done, we show you the result, explain the reasoning, and point you directly to Chewy or Petvalu with the right food already surfaced. No more standing in the pet food aisle guessing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notify">
+  <span class="section-label">Be First</span>
+  <h2>Coming soon for <span>dogs and cats.</span></h2>
+  <p class="notify-sub">Be the first to know when For the Love of Pets launches. One email, no spam.</p>
+  <form class="notify-form" onsubmit="handleNotify(event)">
+    <input type="email" placeholder="your@email.com" required />
+    <button type="submit">Notify Me</button>
+  </form>
+  <p id="notify-msg">You are on the list. We will be in touch when we launch.</p>
+  <p class="notify-note">No spam. Just one email when we are ready.</p>
+</section>
+
+<footer>
+  <div class="footer-left">For the Love of Pets · A Demarco Ventures Concept</div>
+  <div class="footer-right"><a href="index.html">Back to Demarco Ventures</a></div>
+</footer>
+
+<script>
+var petName = '';
+var petType = 'cat';
+var scores = { fire: 0, wood: 0, earth: 0, water: 0, metal: 0 };
+var currentStep = 0;
+
+var elementData = {
+  fire: {
+    name: 'Fire',
+    color: '#c45e3e',
+    description: 'is expressive, social, and full of warmth. Fire pets thrive on connection and affection. Their energetic nature means they can run hot, both physically and emotionally. Cooling, easily digestible proteins help balance their natural intensity.',
+    protein: 'Duck or White Fish',
+    why: 'Cooling proteins like duck and white fish help balance the Fire element\'s natural heat and support heart health. Light, easily digestible, and anti-inflammatory.',
+    chewyBase: 'https://www.chewy.com/s?query=duck+',
+    petvaluBase: 'https://www.petvalu.com/search?q=duck+'
+  },
+  wood: {
+    name: 'Wood',
+    color: '#4f5c28',
+    description: 'is driven, athletic, and independent. Wood pets are natural leaders with strong constitutions. Their liver and tendons are their most vulnerable systems. Novel, detoxifying proteins support their active lifestyle.',
+    protein: 'Rabbit or Turkey',
+    why: 'Rabbit and turkey are lean, novel proteins that support liver function and reduce inflammation. Ideal for active, high-energy pets.',
+    chewyBase: 'https://www.chewy.com/s?query=rabbit+',
+    petvaluBase: 'https://www.petvalu.com/search?q=rabbit+'
+  },
+  earth: {
+    name: 'Earth',
+    color: '#c4963c',
+    description: 'is loyal, nurturing, and deeply food motivated. Earth pets are the most likely to have digestive sensitivities. Their GI system is their weak point. Gentle, easily digestible novel proteins make all the difference.',
+    protein: 'Rabbit or Venison',
+    why: 'Rabbit and venison are gentle on the digestive system and ideal for pets with GI sensitivities. Low in fat, high in easily digestible protein.',
+    chewyBase: 'https://www.chewy.com/s?query=rabbit+',
+    petvaluBase: 'https://www.petvalu.com/search?q=rabbit+'
+  },
+  water: {
+    name: 'Water',
+    color: '#4a7fa5',
+    description: 'is wise, cautious, and deeply intuitive. Water pets are observers, self-contained and thoughtful. Their kidneys and lower back are their most vulnerable areas. Warming, mineral-rich proteins support their constitution.',
+    protein: 'Lamb or Chicken',
+    why: 'Lamb and chicken are warming proteins that support kidney function and strengthen the lower back. Nourishing and restorative for the Water element.',
+    chewyBase: 'https://www.chewy.com/s?query=lamb+',
+    petvaluBase: 'https://www.petvalu.com/search?q=lamb+'
+  },
+  metal: {
+    name: 'Metal',
+    color: '#8a8a9a',
+    description: 'is precise, disciplined, and often beautifully groomed. Metal pets have structured constitutions but can be prone to respiratory and skin issues. Mineral-dense, strengthening proteins keep them at their best.',
+    protein: 'Beef or Sardine',
+    why: 'Beef and sardines are rich in minerals, omega-3s, and strengthening nutrients that support lung health, skin condition, and immune function.',
+    chewyBase: 'https://www.chewy.com/s?query=beef+',
+    petvaluBase: 'https://www.petvalu.com/search?q=beef+'
+  }
+};
+
+function toggleTrait(el) {
+  el.classList.toggle('checked');
+}
+
+function selectPetType(type) {
+  petType = type;
+  document.getElementById('btn-cat').classList.toggle('selected', type === 'cat');
+  document.getElementById('btn-dog').classList.toggle('selected', type === 'dog');
+}
+
+function updateProgress(step) {
+  var pct = (step / 6) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  for (var i = 0; i <= 5; i++) {
+    var el = document.getElementById('prog-' + i);
+    if (el) { el.classList.toggle('active', i === step); }
+  }
+}
+
+function nextStep(current) {
+  if (current === 0) {
+    petName = document.getElementById('pet-name').value || 'Your pet';
+  } else {
+    var checked = document.querySelectorAll('#step-' + current + ' .trait-checkbox.checked');
+    checked.forEach(function(el) {
+      var elem = el.getAttribute('data-element');
+      if (scores[elem] !== undefined) { scores[elem]++; }
+    });
+  }
+  document.getElementById('step-' + current).classList.remove('active');
+  currentStep = current + 1;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+  document.querySelector('.quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function prevStep(current) {
+  document.getElementById('step-' + current).classList.remove('active');
+  currentStep = current - 1;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  updateProgress(currentStep);
+}
+
+function calculateResults() {
+  var checked = document.querySelectorAll('#step-5 .trait-checkbox.checked');
+  checked.forEach(function(el) {
+    var elem = el.getAttribute('data-element');
+    if (scores[elem] !== undefined) { scores[elem]++; }
+  });
+
+  var dominant = 'earth';
+  var maxScore = -1;
+  var keys = Object.keys(scores);
+  for (var i = 0; i < keys.length; i++) {
+    if (scores[keys[i]] > maxScore) { maxScore = scores[keys[i]]; dominant = keys[i]; }
+  }
+
+  var data = elementData[dominant];
+  var typeStr = petType === 'dog' ? 'dog+food' : 'cat+food';
+  var chewyLink = data.chewyBase + typeStr;
+  var petvaluLink = data.petvaluBase + typeStr;
+
+  document.getElementById('step-5').classList.remove('active');
+
+  var html = '<div class="result-header">';
+  html += '<h3 class="result-title">' + petName + ' is a <span style="color:' + data.color + '">' + data.name + '</span></h3>';
+  html += '<span class="result-element-label" style="color:' + data.color + '">' + data.name + ' Element</span>';
+  html += '</div>';
+  html += '<p class="result-description"><strong>' + petName + '</strong> ' + data.description + '</p>';
+  html += '<div class="result-food-card">';
+  html += '<span class="result-food-label">Recommended Protein</span>';
+  html += '<div class="result-food-name">' + data.protein + '</div>';
+  html += '<p class="result-food-why">' + data.why + '</p>';
+  html += '</div>';
+  html += '<div class="result-shop-btns">';
+  html += '<a href="' + chewyLink + '" target="_blank" class="shop-btn shop-btn-chewy">Shop on Chewy</a>';
+  html += '<a href="' + petvaluLink + '" target="_blank" class="shop-btn shop-btn-petvalu">Shop on Petvalu</a>';
+  html += '</div>';
+  html += '<button class="result-restart" onclick="restartQuiz()">Start over with another pet</button>';
+
+  document.getElementById('result-content').innerHTML = html;
+  document.getElementById('quiz-results').classList.add('active');
+  updateProgress(6);
+  document.querySelector('.quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restartQuiz() {
+  scores = { fire: 0, wood: 0, earth: 0, water: 0, metal: 0 };
+  currentStep = 0;
+  petName = '';
+  petType = 'cat';
+  document.getElementById('pet-name').value = '';
+  document.getElementById('btn-cat').classList.add('selected');
+  document.getElementById('btn-dog').classList.remove('selected');
+  document.querySelectorAll('.trait-checkbox').forEach(function(el) { el.classList.remove('checked'); });
+  document.getElementById('quiz-results').classList.remove('active');
+  document.getElementById('result-content').innerHTML = '';
+  document.getElementById('step-0').classList.add('active');
+  updateProgress(0);
+}
+
+function handleNotify(e) {
+  e.preventDefault();
+  document.getElementById('notify-msg').style.display = 'block';
+  e.target.querySelector('button').textContent = 'You are in!';
+  e.target.querySelector('button').style.background = 'var(--olive-deep)';
+  e.target.querySelector('input').disabled = true;
+}
+
+function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var burger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>

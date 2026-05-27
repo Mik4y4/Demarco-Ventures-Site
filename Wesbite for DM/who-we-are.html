@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who We Are — Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0f0f0e; --ink-mid: #4a4845; --ink-light: #9a9690;
+      --paper: #f7f5f2; --paper-dark: #eeebe6; --border: #e2ded8;
+      --white: #fdfcfb; --hero-bg: #0d0b0a; --hero-cream: #e8e0d5;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; background: rgba(13,11,10,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-cream); text-decoration: none; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-item > button { background: none; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 300; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,224,213,0.6); transition: color 0.2s; padding: 0; }
+    .nav-item > button:hover { color: var(--hero-cream); }
+    .nav-item > button::after { content: none; }
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 1.2rem);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(13, 11, 10, 0.98);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      min-width: 200px;
+      padding: 0.5rem 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      border-radius: 4px;
+      z-index: 200;
+    }
+    .nav-item.open .dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(232,224,213,0.7);
+      text-decoration: none;
+      padding: 0.7rem 1.5rem;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .dropdown a:hover {
+      color: var(--hero-cream);
+      background: rgba(255,255,255,0.04);
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 200; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--hero-cream); transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu { position: fixed; inset: 0; background: #0d0b0a; z-index: 150; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu-links { list-style: none; text-align: center; width: 100%; padding: 0 2rem; }
+    .mobile-menu-links li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links li:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links > li > a, .mobile-menu-links > li > button { display: block; width: 100%; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); color: #e8e0d5; text-decoration: none; padding: 0.8rem 0; letter-spacing: 0.05em; text-transform: uppercase; background: none; border: none; cursor: pointer; text-align: center; }
+    .mobile-submenu { display: none; padding: 0.5rem 0 1rem; }
+    .mobile-submenu.open { display: block; }
+    .mobile-submenu a { display: block; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.08em; color: rgba(232,224,213,0.6); text-decoration: none; padding: 0.4rem 0; text-transform: none; }
+
+    #hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 8rem 3rem 5rem; background: var(--hero-bg); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .hero-label { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(232,224,213,0.4); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s 0.1s forwards; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 9rem); font-weight: 900; line-height: 0.93; letter-spacing: -0.02em; color: var(--hero-cream); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s 0.25s forwards; }
+    .hero-sub { font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 300; color: rgba(232,224,213,0.5); max-width: 560px; line-height: 1.7; opacity: 0; animation: fadeUp 0.8s 0.45s forwards; }
+
+    .section { padding: 7rem 3rem; border-bottom: 1px solid var(--border); }
+    .section.dark { background: var(--paper-dark); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; align-items: start; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-light); display: block; margin-bottom: 1rem; }
+    .section-heading { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+    .body-text p { font-size: 1rem; font-weight: 300; color: var(--ink-mid); line-height: 1.9; margin-bottom: 1.5rem; }
+    .body-text p:last-child { margin-bottom: 0; }
+
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 4rem; }
+    .value { background: var(--paper); padding: 2.5rem 2rem; }
+    .value-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); display: block; margin-bottom: 0.8rem; }
+    .value h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.6rem; }
+    .value p { font-size: 0.88rem; font-weight: 300; color: var(--ink-mid); line-height: 1.75; }
+
+    .statement { padding: 7rem 3rem; background: var(--hero-bg); text-align: center; }
+    .statement-inner { max-width: 800px; margin: 0 auto; }
+    .statement h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.5rem, 5vw, 5.5rem); color: var(--hero-cream); letter-spacing: -0.02em; line-height: 1; margin-bottom: 2rem; }
+    .statement p { font-size: 1rem; font-weight: 300; color: rgba(232,224,213,0.5); line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .statement-btn { display: inline-block; background: var(--hero-cream); color: var(--hero-bg); font-family: var(--font-body); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1.1rem 2.5rem; text-decoration: none; border-radius: 4px; transition: all 0.2s; }
+    .statement-btn:hover { background: var(--white); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding: 7.5rem 1.5rem 4rem; min-height: auto; }
+      .section { padding: 4rem 1.5rem; }
+      .section-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .statement { padding: 5rem 1.5rem; }
+      .footer-desktop { display: none !important; }
+      .footer-copyright-desktop { display: none !important; }
+      .footer-mobile { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">DV.</a>
+  <ul class="nav-links">
+    <li class="nav-item" id="nav-about">
+      <button onclick="toggleDropdown('nav-about')">About</button>
+      <div class="dropdown">
+        <a href="who-we-are.html">Who We Are</a>
+        <a href="index.html#contact">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-services">
+      <button onclick="toggleDropdown('nav-services')">Services</button>
+      <div class="dropdown">
+        <a href="product-development.html">Product Development</a>
+        <a href="creative-consulting.html">Creative Consulting</a>
+        <a href="strategic-advising.html">Strategic Advising</a>
+        <a href="web-design.html">Web Design</a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-portfolio">
+      <button onclick="toggleDropdown('nav-portfolio')">Portfolio</button>
+      <div class="dropdown">
+        <a href="openchair.html">OpenChair</a>
+        <a href="schedulite.html">Schedulite</a>
+        <a href="concierge.html">Concierge</a>
+        <a href="villa.html">Concierge for Villas</a>
+        <a href="pets.html">For the Love of Pets</a>
+      </div>
+    </li>
+    <li class="nav-item" id="nav-process">
+      <button onclick="toggleDropdown('nav-process')">Process</button>
+      <div class="dropdown">
+        <a href="index.html#process">How We Work</a>
+        <a href="index.html#contact">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="who-we-are.html" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<section id="hero">
+  <p class="hero-label">Demarco Ventures · Who We Are</p>
+  <h1 class="hero-title">We actually<br>care.</h1>
+  <p class="hero-sub">That is not a tagline. It is the whole reason Demarco Ventures exists.</p>
+</section>
+
+<section class="section fade-up">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label">Where it started</span>
+        <h2 class="section-heading">Built from a genuine need to make things better.</h2>
+      </div>
+      <div class="body-text">
+        <p>Demarco Ventures started simply. There seemed to be a need for products and software that was actually useful, things that would genuinely complement people's lives rather than complicate them. The ideas were always there. What was missing was a home for them.</p>
+        <p>We are a small, intentional studio. Our in house development team bridges the gap between ideas and reality, turning concepts that live in notes apps and napkins into real, working things. That combination, creative vision and real technical capability, is what makes us different from most.</p>
+        <p>Our background spans a family office, which means we are no strangers to fundraising, networking, building relationships, and understanding what it actually takes to get something off the ground. We bring that experience to every project we touch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark fade-up">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label">How we work</span>
+        <h2 class="section-heading">It feels like working with a friend.</h2>
+      </div>
+      <div class="body-text">
+        <p>We take your ideas and bring them to life. We take your feedback and bring that to life too. By the end, you have something you actually wanted, not something we decided you should want.</p>
+        <p>You are not a number to us. We do not have a conveyor belt of clients or a templated process we run everyone through. We sit with your problem, we ask questions, we push back when something does not feel right, and we stay involved until the work is done well.</p>
+        <p>That is the standard we hold ourselves to. Not just delivering, but delivering something worth being proud of.</p>
+      </div>
+    </div>
+    <div class="values-grid fade-up">
+      <div class="value">
+        <span class="value-label">What we believe</span>
+        <h3>Good ideas deserve real attention.</h3>
+        <p>Too many good ideas never become anything because the right support was not there at the right time. We want to be that support.</p>
+      </div>
+      <div class="value">
+        <span class="value-label">What we believe</span>
+        <h3>Your first digital impression matters.</h3>
+        <p>We cannot count how many times we have looked at a business website and thought: this needs work. Not even a lot of work. Just care. Every business deserves to put their best foot forward.</p>
+      </div>
+      <div class="value">
+        <span class="value-label">What we believe</span>
+        <h3>Nobody should be left behind.</h3>
+        <p>Whether you are a small business in our community or an early stage founder with a big idea, you deserve access to the same quality of thinking and execution.</p>
+      </div>
+      <div class="value">
+        <span class="value-label">What we believe</span>
+        <h3>The best work comes from real collaboration.</h3>
+        <p>We are most useful when we are genuinely involved. Not parachuting in with opinions, but sitting alongside you and working through it together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-up">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label">Who we are for</span>
+        <h2 class="section-heading">Honestly? Everyone.</h2>
+      </div>
+      <div class="body-text">
+        <p>Need funding? We can help with that. Need an introduction? We know people. Have an idea for an app, a website, or a piece of software that would make your life easier? That is exactly what we are here for. Need someone to help you think through a business from the ground up? Let's sit down.</p>
+        <p>We do not have a narrow lane. We have a genuine range of experience and a real willingness to show up for whatever the problem is. Consulting, building, connecting, advising, creating. If it needs doing and we can help, we will.</p>
+        <p>The only thing we ask is that you care about what you are building as much as we will.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="statement">
+  <div class="statement-inner">
+    <h2>Ready to build something worth building?</h2>
+    <p>Tell us what you are working on. We will take it from there.</p>
+    <a href="index.html#contact" class="statement-btn">Get in Touch</a>
+  </div>
+</div>
+
+<footer style="background:#0d0b0a;display:flex;flex-direction:column;">
+
+  <div class="footer-desktop" style="padding:5rem 3rem 3rem;display:flex;flex-direction:row;gap:5rem;">
+    <div style="min-width:200px;">
+      <div style="font-family:var(--font-display);font-weight:900;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;color:#ffffff;margin-bottom:0.8rem;">Demarco Ventures</div>
+      <p style="font-size:0.82rem;font-weight:300;color:rgba(255,255,255,0.4);line-height:1.6;">Where creation and consulting merge.</p>
+    </div>
+    <div style="display:flex;flex-direction:row;gap:4rem;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:160px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Services</span>
+        <a href="product-development.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Product Development</a>
+        <a href="creative-consulting.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Creative Consulting</a>
+        <a href="strategic-advising.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Strategic Advising</a>
+        <a href="web-design.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Web Design</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:160px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Portfolio</span>
+        <a href="openchair.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">OpenChair</a>
+        <a href="schedulite.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Schedulite</a>
+        <a href="concierge.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Concierge</a>
+        <a href="villa.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Concierge for Villas</a>
+        <a href="pets.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">For the Love of Pets</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:140px;">
+        <span style="font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;">Company</span>
+        <a href="who-we-are.html" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Who We Are</a>
+        <a href="index.html#process" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">How We Work</a>
+        <a href="index.html#contact" style="font-size:0.85rem;font-weight:300;color:#ffffff;text-decoration:none;">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-mobile" style="display:none;padding:2.5rem 1.5rem 1.5rem;">
+    <div style="font-family:var(--font-display);font-weight:900;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;color:#ffffff;margin-bottom:1.5rem;">DV.</div>
+    <div style="display:flex;flex-direction:row;justify-content:space-between;gap:0.5rem;margin-bottom:2rem;">
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Services</span>
+        <a href="product-development.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Product Development</a>
+        <a href="creative-consulting.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Creative Consulting</a>
+        <a href="strategic-advising.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Strategic Advising</a>
+        <a href="web-design.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Web Design</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Portfolio</span>
+        <a href="openchair.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">OpenChair</a>
+        <a href="schedulite.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Schedulite</a>
+        <a href="concierge.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Concierge</a>
+        <a href="villa.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Concierge for Villas</a>
+        <a href="pets.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">For the Love of Pets</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;flex:1;">
+        <span style="font-size:0.55rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.4rem;display:block;">Company</span>
+        <a href="who-we-are.html" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Who We Are</a>
+        <a href="index.html#process" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">How We Work</a>
+        <a href="index.html#contact" style="font-size:0.72rem;font-weight:300;color:#ffffff;text-decoration:none;display:block;line-height:1.6;">Get in Touch</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem;text-align:center;">
+      <span style="font-size:0.65rem;font-weight:300;letter-spacing:0.08em;color:rgba(255,255,255,0.25);">2026 Demarco Ventures LLC · All rights reserved</span>
+    </div>
+  </div>
+
+  <div class="footer-copyright-desktop" style="padding:1.5rem 0;width:100%;text-align:center;border-top:1px solid rgba(255,255,255,0.06);">
+    <span style="font-size:0.68rem;font-weight:300;letter-spacing:0.08em;color:rgba(255,255,255,0.25);">2026 Demarco Ventures LLC · All rights reserved</span>
+  </div>
+
+</footer>
+
+<script>
+function toggleDropdown(id) {
+  const item = document.getElementById(id);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('open'));
+});
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

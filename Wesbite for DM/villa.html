@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concierge for Villas — Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #000000; --white: #ffffff; --off-white: #f8f8f8;
+      --grey: #888888; --light-grey: #e8e8e8; --dark: #111111;
+      --font: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font); font-weight: 300; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-back { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .nav-back:hover { color: var(--white); }
+    .nav-logo { font-family: var(--font); font-weight: 400; font-size: 0.78rem; color: var(--white); text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-badge { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 999px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 200; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+
+    .mobile-menu { position: fixed; inset: 0; background: #0d0b0a; z-index: 150; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu-links { list-style: none; text-align: center; width: 100%; padding: 0 2rem; }
+    .mobile-menu-links li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links li:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links > li > a, .mobile-menu-links > li > button { display: block; width: 100%; font-family: sans-serif; font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); color: #e8e0d5; text-decoration: none; padding: 0.9rem 0; letter-spacing: 0.05em; text-transform: uppercase; background: none; border: none; cursor: pointer; text-align: center; }
+    .mobile-submenu { display: none; padding: 0.5rem 0 1rem; }
+    .mobile-submenu.open { display: block; }
+    .mobile-submenu a { display: block; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.08em; color: rgba(232,224,213,0.6); text-decoration: none; padding: 0.4rem 0; text-transform: none; }
+    .mobile-submenu a:hover { color: #e8e0d5; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { position: fixed; inset: 0; background: var(--black); z-index: 150; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--white); }
+    .mobile-menu-links { list-style: none; text-align: center; width: 100%; padding: 0 2rem; }
+    .mobile-menu-links li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links li:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .mobile-menu-links a { display: block; font-family: var(--font); font-weight: 700; font-size: clamp(1.8rem, 6vw, 2.5rem); color: var(--white); text-decoration: none; padding: 1rem 0; letter-spacing: 0.05em; text-transform: uppercase; }
+    .mobile-menu-cta { margin-top: 2.5rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--black); background: var(--white); padding: 1rem 2.5rem; text-decoration: none; border-radius: 4px; }
+
+    #hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 9rem 3rem 6rem; background: var(--black); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .hero-label { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s 0.1s forwards; }
+    .hero-title { font-family: var(--font); font-size: clamp(3.5rem, 8vw, 10rem); font-weight: 900; line-height: 0.93; letter-spacing: -0.02em; color: var(--white); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s 0.25s forwards; }
+    .hero-sub { font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 300; color: rgba(255,255,255,0.45); max-width: 580px; line-height: 1.7; opacity: 0; animation: fadeUp 0.8s 0.45s forwards; }
+
+    .section { padding: 7rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .section.light { background: var(--off-white); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; align-items: start; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.35); display: block; margin-bottom: 1rem; }
+    .section-label.dark { color: rgba(0,0,0,0.4); }
+    .section-heading { font-family: var(--font); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 0; color: var(--white); }
+    .section-heading.dark { color: var(--dark); }
+    .body-text p { font-size: 1rem; font-weight: 300; line-height: 1.9; margin-bottom: 1.5rem; color: rgba(255,255,255,0.55); }
+    .body-text p:last-child { margin-bottom: 0; }
+    .body-text.dark p { color: #555; }
+
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); margin-top: 4rem; }
+    .features-grid.dark-grid { background: var(--light-grey); }
+    .feature { padding: 2.5rem 2rem; background: var(--black); }
+    .feature.light-feature { background: var(--off-white); }
+    .feature-num { font-size: 0.65rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.3); margin-bottom: 1rem; display: block; }
+    .feature-num.dark { color: rgba(0,0,0,0.3); }
+    .feature h3 { font-family: var(--font); font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.6rem; }
+    .feature h3.dark { color: var(--dark); }
+    .feature p { font-size: 0.88rem; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    .feature p.dark { color: #666; }
+
+    .steps-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .step-row { display: grid; grid-template-columns: 80px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: start; }
+    .step-num { font-family: var(--font); font-weight: 900; font-size: 2.5rem; color: rgba(255,255,255,0.12); line-height: 1; }
+    .step-content h3 { font-family: var(--font); font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
+    .step-content p { font-size: 0.88rem; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 3rem; }
+    .tab { padding: 1rem 2rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--font); }
+    .tab.active { color: var(--white); border-bottom-color: var(--white); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .cta-section { padding: 7rem 3rem; text-align: center; background: var(--black); }
+    .cta-section h2 { font-family: var(--font); font-weight: 900; font-size: clamp(2.5rem, 6vw, 6rem); color: var(--white); letter-spacing: -0.02em; line-height: 0.93; margin-bottom: 1.5rem; }
+    .cta-section p { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.4); margin-bottom: 2.5rem; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+    .cta-btn { display: inline-block; background: var(--white); color: var(--black); font-family: var(--font); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1.1rem 2.5rem; text-decoration: none; border-radius: 4px; transition: all 0.2s; }
+    .cta-btn:hover { background: var(--off-white); }
+
+    footer { background: var(--black); padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-logo { font-family: var(--font); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+    .footer-copy { font-size: 0.7rem; font-weight: 300; letter-spacing: 0.1em; color: rgba(255,255,255,0.15); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-badge { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding: 7rem 1.5rem 4rem; min-height: auto; }
+      .section { padding: 4rem 1.5rem; }
+      .section-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 5rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="concierge.html" class="nav-back">← Concierge</a>
+  <a href="villa.html" class="nav-logo">Concierge for Villas</a>
+  <span class="nav-badge">Coming Soon</span>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="index.html#about" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<section id="hero">
+  <p class="hero-label">Demarco Ventures · Portfolio · Concierge</p>
+  <h1 class="hero-title">Concierge<br>for Villas.</h1>
+  <p class="hero-sub">Every villa deserves a concierge. An AI host trained on your property, your partners, and your preferences. Ready for your guests before they even arrive.</p>
+</section>
+
+<section class="section fade-up" id="owners">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label">For Owners</span>
+        <h2 class="section-heading">Give your villa a voice.</h2>
+      </div>
+      <div class="body-text">
+        <p>Set up your AI concierge, curate your local partners, and let your villa run itself. Every guest feels looked after. Every request gets handled. You stay in control.</p>
+        <p>Your concierge is named, trained, and tailored to your property. They handle guest requests around the clock and escalates anything that needs your personal attention instantly. No missed messages, no frustrated guests, no late-night calls about pool heating.</p>
+        <p>And when guests book through your curated partners, restaurants, drivers, experiences, every referral earns you a commission. New revenue from stays you were already hosting.</p>
+      </div>
+    </div>
+    <div class="features-grid fade-up">
+      <div class="feature">
+        <span class="feature-num">01</span>
+        <h3>Custom AI Concierge</h3>
+        <p>Named, trained, and tailored to your villa. Handles guest requests around the clock and escalates what needs your attention.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-num">02</span>
+        <h3>Curated Partners</h3>
+        <p>Add the restaurants, drivers, and experiences you trust. Guests get your recommendations, not a generic search result.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-num">03</span>
+        <h3>Partner Revenue</h3>
+        <p>Every booking through a curated partner earns you a commission. New revenue from stays you were already hosting.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-num">04</span>
+        <h3>Always in Control</h3>
+        <p>Set exactly what your concierge handles and what comes to you. Guest escalations land in your inbox instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section light fade-up" id="guests">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label dark">For Guests</span>
+        <h2 class="section-heading dark">Your concierge is already expecting you.</h2>
+      </div>
+      <div class="body-text dark">
+        <p>Scan the QR code at your villa and meet your personal concierge. They already knows where you are staying and they are ready to learn who you are.</p>
+        <p>No app download. No account. No forms. Just a warm welcome and someone who genuinely wants to make your stay feel looked after.</p>
+        <p>From your morning driver to the best sunset dinner in town, they handle it. Every restaurant they recommend has been handpicked by your villa host. Every preference they learn makes the next recommendation more personal.</p>
+      </div>
+    </div>
+    <div class="features-grid dark-grid fade-up">
+      <div class="feature light-feature">
+        <span class="feature-num dark">01</span>
+        <h3 class="dark">Driver and Transport</h3>
+        <p class="dark">Book your villa driver, arrange airport pickups, or get a car for an evening out.</p>
+      </div>
+      <div class="feature light-feature">
+        <span class="feature-num dark">02</span>
+        <h3 class="dark">Restaurant Reservations</h3>
+        <p class="dark">Ask for a dinner recommendation and they book it. Every suggestion handpicked by your host.</p>
+      </div>
+      <div class="feature light-feature">
+        <span class="feature-num dark">03</span>
+        <h3 class="dark">Experiences and Activities</h3>
+        <p class="dark">Wine tastings, boat trips, cooking classes, sunrise hikes. They know what is worth your time.</p>
+      </div>
+      <div class="feature light-feature">
+        <span class="feature-num dark">04</span>
+        <h3 class="dark">Villa Services</h3>
+        <p class="dark">Extra towels, pool heating, a private chef, a late checkout. Just ask and they handle it.</p>
+      </div>
+      <div class="feature light-feature">
+        <span class="feature-num dark">05</span>
+        <h3 class="dark">Local Knowledge</h3>
+        <p class="dark">Hidden beaches, the best market morning, where locals actually eat. They know the area like a friend who grew up there.</p>
+      </div>
+      <div class="feature light-feature">
+        <span class="feature-num dark">06</span>
+        <h3 class="dark">She Remembers Everything</h3>
+        <p class="dark">Every preference, every name, every request. Every recommendation gets more personal as your stay unfolds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-up" id="how">
+  <div class="section-inner">
+    <div class="section-grid">
+      <div>
+        <span class="section-label">How It Works</span>
+        <h2 class="section-heading">Three steps. Live in days.</h2>
+      </div>
+      <div>
+        <p style="font-size:1rem;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.9;margin-bottom:2rem;">No technical setup, no developers. Just your villa, your partners, and your concierge.</p>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h3>Set up your concierge</h3>
+              <p>Name your AI, tell them about your villa, your house rules, and what your guests typically need. We train them on everything you share.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h3>Add your partners</h3>
+              <p>Invite the restaurants, drivers, and experiences you trust. Set your commission rate and let them handle the recommendations.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h3>Share with your guests</h3>
+              <p>Every guest gets a link on arrival. No app download needed. Your concierge is ready from the moment they walk through the door.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" id="waitlist">
+  <h2>Your villa is ready<br>for a concierge.</h2>
+  <p>Join the waitlist and we will help you get set up before your next booking.</p>
+  <a href="https://www.yourconcierge.io/villa/for-owners" target="_blank" class="cta-btn">Visit yourconcierge.io</a>
+</div>
+
+<footer>
+  <div class="footer-logo">Concierge for Villas · A Demarco Ventures Concept</div>
+  <div class="footer-copy">2026 · All rights reserved</div>
+</footer>
+
+<script>
+function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var burger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

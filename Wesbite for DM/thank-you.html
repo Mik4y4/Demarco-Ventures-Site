@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You — Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --hero-bg: #0d0b0a;
+      --hero-cream: #e8e0d5;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html, body { height: 100%; }
+    body { background: var(--hero-bg); color: var(--hero-cream); font-family: var(--font-body); font-weight: 300; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 2rem; }
+    .label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(232,224,213,0.4); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s 0.1s forwards; }
+    h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 8vw, 7rem); line-height: 0.93; letter-spacing: -0.02em; color: var(--hero-cream); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.25s forwards; }
+    p { font-size: 1rem; font-weight: 300; color: rgba(232,224,213,0.5); max-width: 420px; line-height: 1.8; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
+    a { display: inline-block; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hero-cream); text-decoration: none; border-bottom: 1px solid rgba(232,224,213,0.3); padding-bottom: 2px; transition: border-color 0.2s; opacity: 0; animation: fadeUp 0.7s 0.55s forwards; }
+    a:hover { border-color: var(--hero-cream); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <p class="label">Demarco Ventures</p>
+  <h1>Message<br>received.</h1>
+  <p>Thank you for reaching out. We will be in touch shortly.</p>
+  <a href="index.html">← Return to DV.</a>
+</body>
+</html>

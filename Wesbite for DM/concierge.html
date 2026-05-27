@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concierge Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --near-black: #0a0a0a;
+      --card: #1a1a1a;
+      --card-hover: #222222;
+      --border: #2a2a2a;
+      --border-light: #333333;
+      --white: #ffffff;
+      --white-mid: rgba(255,255,255,0.55);
+      --white-low: rgba(255,255,255,0.25);
+      --white-dim: rgba(255,255,255,0.08);
+      --gold: #ffffff;
+      --gold-deep: #e8e0d5;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--white); }
+    .nav-back::before { content: '←'; letter-spacing: 0; }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-badge {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(139,38,53,0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(139,38,53,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 2rem;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.25s forwards;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.85;
+      max-width: 520px;
+      margin: 0 auto 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.45s forwards;
+    }
+
+    .hero-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+      max-width: 780px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: left;
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s;
+      display: block;
+    }
+    .hero-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(139,38,53,0.2);
+    }
+
+    .hero-card-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--white-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-link {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.82rem;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .hero-card-link::after { content: '→'; }
+
+    /* ROLE BANNER */
+    .role-banner {
+      padding: 4rem 3rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .role-tag {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white-low);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+    }
+
+    .role-tag.active {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ORIGIN */
+    #origin {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .origin-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .origin-pull {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+      letter-spacing: -0.02em;
+      color: var(--white-mid);
+      border-left: 1px solid var(--gold);
+      padding-left: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .origin-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.9;
+      margin-bottom: 1.3rem;
+      text-align: justify;
+    }
+    .origin-body p:last-child { margin-bottom: 0; }
+
+    /* FEATURES */
+    #features {
+      padding: 8rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-header {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .features-header h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .features-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.85;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .feature-card {
+      background: var(--black);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s;
+    }
+    .feature-card:hover { background: var(--card); }
+
+    .feature-icon {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.75;
+    }
+
+    /* FOR WHO */
+    #forwho {
+      padding: 8rem 3rem;
+      background: var(--near-black);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #forwho h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 4rem;
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .who-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: border-color 0.3s;
+    }
+    .who-card:hover { border-color: rgba(139,38,53,0.25); }
+
+    .who-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .who-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      line-height: 1.8;
+    }
+
+    /* CTA */
+    #cta {
+      padding: 10rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow { display: none; }
+
+    #cta .section-label { margin-bottom: 1.5rem; }
+
+    #cta h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 6rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    #cta h2 span { color: rgba(255,255,255,0.55); }
+
+    #cta p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--white-mid);
+      margin-bottom: 3rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-gold:hover { background: rgba(255,255,255,0.85); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.4); }
+    .btn-ghost::after { content: '→'; letter-spacing: 0; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--white-mid);
+      letter-spacing: 0.02em;
+    }
+
+    .footer-right {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--white-low);
+    }
+
+    .footer-right a {
+      color: var(--white-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: #ffffff;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+
+    .mobile-menu-links {
+      list-style: none;
+      text-align: center;
+      width: 100%;
+      padding: 0 2rem;
+    }
+    .mobile-menu-links li {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu-links li:first-child {
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu-links > li > a,
+    .mobile-menu-links > li > button {
+      display: block;
+      width: 100%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.2rem 0;
+      text-align: center;
+      transition: color 0.2s;
+    }
+    .mobile-submenu {
+      display: none;
+      flex-direction: column;
+      padding-bottom: 1rem;
+    }
+    .mobile-submenu.open { display: flex; }
+    .mobile-submenu a {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color 0.2s;
+    }
+    .mobile-submenu a:hover { color: #ffffff; }
+    .mobile-menu-cta {
+      margin-top: 2.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--gold);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .mobile-menu-cta:hover { background: var(--gold-deep); }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .hamburger { display: flex; }
+      #hero { padding: 7rem 1.5rem 4rem; }
+      .hero-cards { grid-template-columns: 1fr; }
+      .role-banner { flex-wrap: wrap; padding: 2rem 1.5rem; }
+      #origin { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      #features { padding: 5rem 1.5rem; }
+      .features-header { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      #forwho { padding: 5rem 1.5rem; }
+      .who-grid { grid-template-columns: 1fr; }
+      #cta { padding: 6rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">DV.</a>
+  <a href="concierge.html" class="nav-logo">Concierge</a>
+  <span class="nav-badge">Live</span>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="index.html#about" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <span class="hero-tag">Copy & Creative Consulting</span>
+  <h1 class="hero-title">Every building deserves a concierge.</h1>
+  <p class="hero-sub">
+    Living in an amenity-rich, luxury-positioned building should come with technology that matches. Concierge is what building management software should have always been.
+  </p>
+  <div class="hero-cards">
+    <a href="https://yourconcierge.io/for-managers" target="_blank" class="hero-card">
+      
+      <h3>I run a building</h3>
+      <p>Operations, maintenance, finances, and AI concierge built for property managers and luxury residential buildings.</p>
+      <span class="hero-card-link">See the operator portal</span>
+    </a>
+    <a href="https://yourconcierge.io/for-tenants" target="_blank" class="hero-card">
+      
+      <h3>I live in a building</h3>
+      <p>Requests, communications, and community. Designed for residents who expect more from where they live.</p>
+      <span class="hero-card-link">See what neighbours get</span>
+    </a>
+  </div>
+</section>
+
+<!-- ROLE BANNER -->
+<div class="role-banner fade-up">
+  <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem;">Perfect for</p>
+  <span class="role-tag active">Property Managers</span>
+  <span class="role-tag active">Luxury Buildings</span>
+  <span class="role-tag active">Residents</span>
+  <span class="role-tag">Communities</span>
+  <span class="role-tag">HOAs</span>
+  <span class="role-tag">Mixed Use</span>
+</div>
+
+<!-- ORIGIN -->
+<section id="origin">
+  <div class="fade-up">
+    <span class="section-label">The Story</span>
+    <h2 class="origin-title">Luxury should extend to every touchpoint.</h2>
+    <div class="origin-pull">
+      Great software deserves language that matches it.
+    </div>
+  </div>
+  <div class="origin-body fade-up">
+    <p>Living in an amenity-rich, luxury-positioned building should come with technology that matches. Not software that feels like it was built in 2009 and never updated.</p>
+    <p>Concierge is what building management software should have always been: robust, intuitive, and beautiful. Built for property managers who want to run things like a five-star hotel, and for residents who simply want a better way to connect with their building and their neighbours.</p>
+    <p>No clunky portals. No frustration. Just a home that works. My role was shaping the voice and creative direction that made that promise feel real.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header fade-up">
+    <div>
+      <span class="section-label">What It Does</span>
+      <h2>Five-star service. One platform.</h2>
+    </div>
+    <p class="features-intro">Concierge brings together everything a luxury building needs from maintenance requests to community building in one beautifully designed platform that actually works.</p>
+  </div>
+  <div class="features-grid fade-up">
+    <div class="feature-card">
+      <div class="feature-icon">01</div>
+      <h3>Operations & Maintenance</h3>
+      <p>Submit, track, and resolve maintenance requests in real time. Managers see everything. Residents stay informed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">02</div>
+      <h3>Resident Communications</h3>
+      <p>Building-wide announcements, direct messages, and community updates. All in one place, beautifully delivered.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">03</div>
+      <h3>AI Concierge</h3>
+      <p>An always-on concierge that handles resident questions, routes requests, and surfaces the right information instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">04</div>
+      <h3>Finances & Payments</h3>
+      <p>Rent, fees, and building finances managed in one view. Clean, transparent, and always up to date.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">05</div>
+      <h3>Community Building</h3>
+      <p>Neighbour connections, building events, shared spaces. Concierge turns a building into a community.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">06</div>
+      <h3>Beautiful by Design</h3>
+      <p>Not an afterthought. Concierge was designed to feel as considered as the building it serves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section id="forwho">
+  <span class="section-label">Built For</span>
+  <h2>Two sides. One platform.</h2>
+  <div class="who-grid fade-up">
+    <div class="who-card">
+      <h3>Property managers & operators</h3>
+      <p>Run your building like a five-star hotel. Full operations, maintenance workflows, financial oversight, and an AI concierge that handles the everyday so you can focus on what matters.</p>
+    </div>
+    <div class="who-card">
+      <h3>Residents & neighbours</h3>
+      <p>Finally, a building app worth opening. Submit requests, stay informed, connect with neighbours, and experience the kind of service your building promised when you signed the lease.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <span class="section-label">Visit Concierge</span>
+  <h2>Your building,<br><span>elevated.</span></h2>
+  <p>See what Concierge looks like for your building whether you manage it or live in it.</p>
+  <div class="cta-actions">
+    <a href="https://yourconcierge.io" target="_blank" class="btn-gold">Visit yourconcierge.io</a>
+    <a href="index.html" class="btn-ghost">Back to DV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Concierge Creative Consulting by Demarco Ventures</div>
+  <div class="footer-right">
+    <a href="index.html">Back to DV</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var burger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+  function toggleMobileSubmenu(id) {
+    const sub = document.getElementById(id);
+    sub.classList.toggle('open');
+  }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenChair Demarco Ventures</title>
+  <style>
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Black.otf') format('opentype'); font-weight: 900; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+    @font-face { font-family: 'Metropolis'; src: url('Metropolis-Light.otf') format('opentype'); font-weight: 300; font-style: normal; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f0ebe3;
+      --cream-dark: #e6dfd5;
+      --cream-mid: #d9d0c4;
+      --terra: #a0522d;
+      --terra-deep: #7a3d20;
+      --terra-light: #c4794f;
+      --espresso: #1c1008;
+      --espresso-mid: #4a3828;
+      --espresso-light: #8a7060;
+      --blush: #e8c4b0;
+      --sage: #8a9e8a;
+      --border: #d9d0c4;
+      --white: #fdfaf7;
+      --font-display: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Metropolis', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(240, 235, 227, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--espresso-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--espresso); }
+    .nav-back::before { content: '←'; letter-spacing: 0; }
+
+    .nav-logo {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--terra);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--espresso); }
+
+    .nav-badge {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terra);
+      background: var(--blush);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      gap: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left { }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      background: var(--blush);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+.hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--espresso-mid);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--terra);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--terra-deep); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--espresso); border-color: var(--espresso); }
+    .btn-secondary::after { content: '→'; letter-spacing: 0; }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-right img {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 12px;
+      box-shadow: 0 40px 80px rgba(28, 16, 8, 0.12);
+    }
+
+    /* ORIGIN STORY */
+    #origin {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .origin-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 1.5rem;
+    }
+
+    .origin-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--espresso);
+      margin-bottom: 2rem;
+    }
+
+    .origin-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--espresso-mid);
+      line-height: 1.9;
+      margin-bottom: 1.3rem;
+      text-align: justify;
+    }
+    .origin-body p:last-child { margin-bottom: 0; }
+
+    .origin-pull {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-style: italic;
+      color: var(--terra);
+      border-left: 2px solid var(--blush);
+      padding-left: 1.5rem;
+      line-height: 1.4;
+    }
+
+    /* MOCKUPS */
+    #mockups {
+      padding: 8rem 3rem;
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mockups-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .mockups-header .origin-label { display: block; margin-bottom: 1rem; }
+
+    .mockups-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .mockups-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .mockup-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(28, 16, 8, 0.08);
+    }
+
+    .mockup-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mockup-caption {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .mockup-caption h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+      color: var(--espresso);
+      margin-bottom: 0.3rem;
+    }
+
+    .mockup-caption p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--espresso-light);
+    }
+
+    /* HOW IT WORKS */
+    #how {
+      padding: 8rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .how-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--espresso);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .how-card {
+      background: var(--cream);
+      padding: 3rem 2.5rem;
+    }
+
+    .how-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .how-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: var(--espresso);
+      margin-bottom: 0.8rem;
+    }
+
+    .how-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--espresso-mid);
+      line-height: 1.75;
+    }
+
+    /* NOTIFY */
+    #notify {
+      padding: 8rem 3rem;
+      background: var(--espresso);
+      text-align: center;
+    }
+
+    #notify .origin-label { color: var(--terra-light); margin-bottom: 1.5rem; display: block; }
+
+    #notify h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    #notify h2 em {
+      font-style: italic;
+      color: var(--terra-light);
+    }
+
+    #notify p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(240, 235, 227, 0.55);
+      margin-bottom: 3rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 0;
+      max-width: 460px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .notify-form input {
+      flex: 1;
+      background: rgba(240,235,227,0.08);
+      border: 1px solid rgba(240,235,227,0.2);
+      border-right: none;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.95rem;
+      padding: 1rem 1.2rem;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 4px 0 0 4px;
+    }
+    .notify-form input::placeholder { color: rgba(240,235,227,0.3); }
+    .notify-form input:focus { border-color: rgba(240,235,227,0.4); }
+
+    .notify-form button {
+      background: var(--terra);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 1.8rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 0 4px 4px 0;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+    .notify-form button:hover { background: var(--terra-deep); }
+
+    .notify-markets {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,235,227,0.3);
+    }
+
+    #notify-msg {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--terra-light);
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--cream-dark);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--terra);
+    }
+    .footer-left span { color: var(--espresso); }
+
+    .footer-right {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--espresso-light);
+    }
+
+    .footer-right a {
+      color: var(--espresso-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+
+    /* HAMBURGER */
+    .hamburger {
+      justify-self: end;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 200;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--espresso);
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--espresso);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+
+    .mobile-menu-links {
+      list-style: none;
+      text-align: center;
+      width: 100%;
+      padding: 0 2rem;
+    }
+    .mobile-menu-links li {
+      border-bottom: 1px solid rgba(28,16,8,0.08);
+    }
+    .mobile-menu-links li:first-child {
+      border-top: 1px solid rgba(28,16,8,0.08);
+    }
+    .mobile-menu-links > li > a,
+    .mobile-menu-links > li > button {
+      display: block;
+      width: 100%;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 1.2rem 0;
+      text-align: center;
+      transition: color 0.2s;
+    }
+    .mobile-submenu {
+      display: none;
+      flex-direction: column;
+      padding-bottom: 1rem;
+    }
+    .mobile-submenu.open { display: flex; }
+    .mobile-submenu a {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,235,227,0.45);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: color 0.2s;
+    }
+    .mobile-submenu a:hover { color: var(--cream); }
+    .mobile-menu-cta {
+      margin-top: 2.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--terra);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .mobile-menu-cta:hover { background: var(--terra-deep); }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      .hero-right { order: -1; }
+      #origin { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      #mockups { padding: 5rem 1.5rem; }
+      .mockups-grid { grid-template-columns: 1fr; }
+      #how { padding: 5rem 1.5rem; }
+      .how-grid { grid-template-columns: 1fr; }
+      #notify { padding: 5rem 1.5rem; }
+      .notify-form { flex-direction: column; }
+      .notify-form input { border-right: 1px solid rgba(240,235,227,0.2); border-bottom: none; border-radius: 4px 4px 0 0; }
+      .notify-form button { border-radius: 0 0 4px 4px; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      #salon-inquiry { padding: 4rem 1.5rem !important; }
+      #salon-inquiry > div { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+      #salon-inquiry input, #salon-inquiry select { width: 100% !important; box-sizing: border-box !important; }
+      #salon-inquiry form { width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">DV.</a>
+  <a href="openchair.html" class="nav-logo">open<span>chair.</span></a>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="closeMobileMenu()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.5rem;color:#e8e0d5;font-family:sans-serif;">✕</button>
+  <ul class="mobile-menu-links">
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-about')">About</button>
+      <div class="mobile-submenu" id="mob-about">
+        <a href="index.html#about" onclick="closeMobileMenu()">Who We Are</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Blog (Coming Soon)</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-services')">Services</button>
+      <div class="mobile-submenu" id="mob-services">
+        <a href="product-development.html" onclick="closeMobileMenu()">Product Development</a>
+        <a href="creative-consulting.html" onclick="closeMobileMenu()">Creative Consulting</a>
+        <a href="strategic-advising.html" onclick="closeMobileMenu()">Strategic Advising</a>
+        <a href="web-design.html" onclick="closeMobileMenu()">Web Design</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-portfolio')">Portfolio</button>
+      <div class="mobile-submenu" id="mob-portfolio">
+        <a href="openchair.html" onclick="closeMobileMenu()">OpenChair</a>
+        <a href="schedulite.html" onclick="closeMobileMenu()">Schedulite</a>
+        <a href="concierge.html" onclick="closeMobileMenu()">Concierge</a>
+        <a href="villa.html" onclick="closeMobileMenu()">Concierge for Villas</a>
+        <a href="pets.html" onclick="closeMobileMenu()">For the Love of Pets</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleMobileSubmenu('mob-process')">Process</button>
+      <div class="mobile-submenu" id="mob-process">
+        <a href="index.html#process" onclick="closeMobileMenu()">How We Work</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()">Start a Project</a>
+      </div>
+    </li>
+  </ul>
+  <a href="index.html" onclick="closeMobileMenu()" style="margin-top:2rem;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,224,213,0.5);text-decoration:none;">Return to DV.</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <h1 class="hero-title">Find a chair,<br><em>open today.</em></h1>
+    <p class="hero-sub">
+      Life moves fast and schedules rarely cooperate. OpenChair puts every available appointment near you in one place, real openings across salons, spas, and beauty studios, bookable in seconds.
+    </p>
+    <div class="hero-actions">
+      <a href="#notify" class="btn-primary">Notify Me at Launch</a>
+      <a href="#how" class="btn-secondary">How it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section id="origin">
+  <div class="fade-up">
+    <p class="origin-label">The Story</p>
+    <h2 class="origin-title">Finally, a gap in the schedule. Let's not waste it.</h2>
+    <div class="origin-pull">
+      "Who, near me, can take me today?" the question OpenChair answers.
+    </div>
+  </div>
+  <div class="origin-body fade-up">
+    <p>Sometimes life doesn't allow for a standing nail appointment. You get a window, you want to use it, and the last thing you should be doing is flipping through five apps trying to figure out who can actually take you today.</p>
+    <p>Some of us are spontaneous by necessity. OpenChair is built for that. Open the app, use your location, select your service, and see every salon near you with a real, bookable opening in the next 48 hours. No calls. No tab-switching. No wasted time.</p>
+  </div>
+</section>
+
+<!-- MOCKUPS -->
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-header fade-up">
+    <span class="origin-label" style="display:block;margin-bottom:1rem;">How It Works</span>
+    <h2>Simple for you.<br>Valuable for salons.</h2>
+  </div>
+  <div class="how-grid fade-up">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <h3>Open & locate</h3>
+      <p>Open the app, allow location, pick your service nails, hair, brows, lashes, waxing. See what's available around you right now.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <h3>Browse & book</h3>
+      <p>Every result is a real, bookable slot synced live from the salon's calendar. Browse photos, reviews, and available times by stylist.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <h3>Pay & go</h3>
+      <p>A small deposit holds your spot and protects both sides. Show up, get pampered, pay the rest at the salon. Done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOTIFY -->
+<section id="salon-inquiry" style="padding:7rem 3rem;border-bottom:1px solid var(--border);background:var(--paper-dark);">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;">
+    <div>
+      <span style="font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terracotta);display:block;margin-bottom:1rem;">For Salons</span>
+      <h2 style="font-family:var(--font-serif);font-weight:700;font-size:clamp(2rem,3vw,3rem);color:var(--ink);line-height:1.1;margin-bottom:1rem;">Got an open chair?</h2>
+      <p style="font-size:1rem;color:var(--ink-mid);line-height:1.85;">OpenChair is built for salons and studios who hate seeing empty slots go to waste. List your availability and we connect you with clients who are ready to book right now.</p>
+    </div>
+    <div>
+      <form onsubmit="handleSalonInquiry(event)" style="display:flex;flex-direction:column;gap:1rem;">
+        <input type="text" placeholder="Salon or studio name" required style="background:var(--white);border:1.5px solid var(--border);padding:0.9rem 1.1rem;border-radius:8px;font-family:var(--font-body);font-size:0.95rem;outline:none;"/>
+        <input type="email" placeholder="Your email" required style="background:var(--white);border:1.5px solid var(--border);padding:0.9rem 1.1rem;border-radius:8px;font-family:var(--font-body);font-size:0.95rem;outline:none;"/>
+        <input type="text" placeholder="City" style="background:var(--white);border:1.5px solid var(--border);padding:0.9rem 1.1rem;border-radius:8px;font-family:var(--font-body);font-size:0.95rem;outline:none;"/>
+        <button type="submit" style="background:#1a1a1a;color:white;border:none;padding:1rem;border-radius:8px;font-family:var(--font-body);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;">Express Interest</button>
+        <p id="salon-msg" style="display:none;font-size:0.8rem;color:var(--terracotta);">Thank you! We will be in touch before launch.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="notify">
+  <span class="origin-label">Be First</span>
+  <h2>Launching in<br><em>LA & Vancouver.</em></h2>
+  <p>Be the first to know when OpenChair opens in your city. No spam just one email when we're ready for you.</p>
+  <form class="notify-form" onsubmit="handleNotify(event)">
+    <input type="email" placeholder="your@email.com" required />
+    <button type="submit">Notify Me</button>
+  </form>
+  <p id="notify-msg">You're on the list. We'll be in touch when we launch.</p>
+  <p class="notify-markets">Launching in Los Angeles & Vancouver · 2026</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">open<span>chair.</span> A Demarco Ventures Product</div>
+  <div class="footer-right">
+    <a href="index.html">Back to DV</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function handleNotify(e) {
+    e.preventDefault();
+    const msg = document.getElementById('notify-msg');
+    msg.style.display = 'block';
+    e.target.querySelector('button').textContent = 'You\'re in ✓';
+    e.target.querySelector('button').style.background = 'var(--terra-deep)';
+    e.target.querySelector('input').disabled = true;
+  }
+
+  function toggleMobileMenu() {
+  var menu = document.getElementById('mobile-menu');
+  var burger = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleMobileSubmenu(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+  function toggleMobileSubmenu(id) {
+    const sub = document.getElementById(id);
+    sub.classList.toggle('open');
+  }
+
+function handleSalonInquiry(e) {
+  e.preventDefault();
+  document.getElementById('salon-msg').style.display = 'block';
+  e.target.querySelector('button').textContent = 'Received!';
+  e.target.querySelector('button').style.background = '#6b3025';
+}
+</script>
+
+</body>
+</html>
